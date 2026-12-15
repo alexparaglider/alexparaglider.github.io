@@ -21,6 +21,7 @@
   </a>
   <nav>
     <a href="#projects">Projects</a>
+    <a href="releases.html">Release notes</a>
     <a href="#about">About</a>
   </nav>
 </header>
@@ -51,35 +52,72 @@
   <article class="card flagship">
     <div class="card-head">
       <span class="tag live">Club beta</span>
-      <h2>XC Planner <small>web app</small></h2>
-      <p class="tagline">Plan the day, read the sky, learn from every flight.</p>
+      <h2>XC Planner <small>web app · laptop, Android and iPhone</small></h2>
+      <p class="tagline">Every sky. Every flight. Weather, planning and analytics in one place.</p>
+      <p class="intro">A cross-country planner for paraglider pilots. It turns every weather model, site guides and your own tracklogs into plain English: whether your hill works today and why, where the day could take you, and what your last flight can teach you about the next one.</p>
     </div>
-    <div class="flag-grid">
-      <div>
-        <p>A web planner for cross-country paragliding. It turns forecasts, site guides and your own tracklogs into a plain-English story of the day: which sites work and when, how high the thermals go, where rain and fronts are coming from, and what to watch for in the air.
-          After you land, it reads your flight back to you and helps you train for the next one.</p>
+
+    <div class="trailer">
+      <video controls preload="none" playsinline poster="trailer-poster.jpg">
+        <source src="xc-planner-trailer.mp4" type="video/mp4">
+      </video>
+      <p class="credit">The trailer (3½ min). Original score. Some screens show example data.</p>
+    </div>
+
+    <div class="pillars">
+      <section class="pillar">
+        <div class="pnum w">1</div>
+        <h3>Weather</h3>
+        <p class="psub">Will my hill work, when, and why?</p>
+        <figure><a href="weather-map.jpg" target="_blank" rel="noopener"><img src="weather-map.jpg" alt="Weather map of North Yorkshire sites with wind and a plain-English explanation panel" loading="lazy"></a><figcaption>Weather map: every site, every model, with the "why" written out</figcaption></figure>
         <ul class="feats">
-          <li><b>Flyable today?</b> Sites checked against wind direction, strength and gusts, with a map you can scrub through the day.</li>
-          <li><b>The day as a story:</b> hour by hour, from first thermals to sea breeze, cloudbase and overdevelopment.</li>
-          <li><b>Rain radar and a watch list</b> for showers, fronts, damp air and wind picking up.</li>
-          <li><b>Flight log and logbook</b> with training records, challenges, and airspeed from instruments that log it.</li>
-          <li><b>Interactive lessons:</b> thermal triggers, turn circles and climb, worked out for your wing.</li>
-          <li><b>Sites around the world:</b> the UK plus trip regions in Spain, the Alps, New Zealand, Mexico and South Africa.</li>
+          <li><b>Every weather model side by side</b>, plus RASP and 560+ live wind stations</li>
+          <li><b>Wind at take-off height</b>, rated for your hill and your wing</li>
+          <li><b>The story of the day</b>: inversion, thermals, sea breeze, when it switches on and off</li>
+          <li><b>Rain radar and a watch list</b> for showers, fronts, damp air and wind picking up</li>
+          <li>Skew-T, wind by height, rotor and shear warnings, 10-day outlook</li>
         </ul>
-        <p class="meta">Built with TypeScript, Node and Mapbox, using open weather models and open airspace and site data.</p>
-        <a class="btn" href="https://xcintel.run.place" rel="noopener">Open the planner →</a>
-        <p class="note">Logins are currently for club members by invitation. It's a planning aid, not a go/no-go: the decision to fly is always yours.</p>
-      </div>
-      <div class="media">
-        <video controls preload="none" playsinline poster="hero-poster.jpg">
-          <source src="planner-video.mp4" type="video/mp4">
-        </video>
-        <p class="credit">Music: "Legacy" by Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Some figures in the video are example data.</p>
-        <div class="shots">
-          <figure><img src="planner-map.jpg" alt="Map of coastal sites marked fly, check or no-fly, with wind arrows" loading="lazy"><figcaption>Pick a time: sites and wind across the day</figcaption></figure>
-          <figure><img src="planner-thermal.jpg" alt="Turn-circle calculator comparing bank angles and climb" loading="lazy"><figcaption>Turn circles, worked out for your wing</figcaption></figure>
+        <figure><a href="weather-story.jpg" target="_blank" rel="noopener"><img src="weather-story.jpg" alt="Story of the day chart: sun, air layer, wind, moisture and flying windows by hour" loading="lazy"></a><figcaption>The story of the day, hour by hour</figcaption></figure>
+      </section>
+
+      <section class="pillar">
+        <div class="pnum p">2</div>
+        <h3>Planning</h3>
+        <p class="psub">Where could today take me?</p>
+        <figure><a href="planning-route.jpg" target="_blank" rel="noopener"><img src="planning-route.jpg" alt="XC route with turnpoints over airspace, NOTAMs and a thermal strength map" loading="lazy"></a><figcaption>XC planner: route, scoring, airspace and today's NOTAMs</figcaption></figure>
+        <ul class="feats">
+          <li><b>Plan a route</b> by hand or let it suggest one: distance, triangle score and time in the air</li>
+          <li><b>Airspace and NOTAMs</b> along the line, with a thermal-strength map underneath</li>
+          <li><b>XC sat-nav</b>: lift spots and the fastest, highest or shortest way to a goal</li>
+          <li><b>Thermal triggers</b>: where climbs on similar days really came from</li>
+          <li>Sites in 10 countries, from the UK to New Zealand, Mexico and South Africa</li>
+        </ul>
+        <figure><a href="planning-triggers.jpg" target="_blank" rel="noopener"><img src="planning-triggers.jpg" alt="Thermal triggers map with climb areas and a vertical profile" loading="lazy"></a><figcaption>Thermal triggers: climbs traced back to the ground</figcaption></figure>
+      </section>
+
+      <section class="pillar">
+        <div class="pnum a">3</div>
+        <h3>Analytics</h3>
+        <p class="psub">What did my flight teach me?</p>
+        <figure><a href="analytics-stats.jpg" target="_blank" rel="noopener"><img src="analytics-stats.jpg" alt="Two flights compared side by side: airtime, heights, climb, glide ratio" loading="lazy"></a><figcaption>Flight Study: two flights compared, number by number</figcaption></figure>
+        <ul class="feats">
+          <li><b>Every climb judged</b>: rate, height gained, and whether you left early</li>
+          <li><b>3D replay</b> with the forecast for that day laid over the flight</li>
+          <li><b>Flight log</b>: logbook, training record, challenges and progression</li>
+          <li><b>Airspeed and wind</b> from instruments that record them</li>
+          <li>Interactive lessons: thermals, turn circles and climb, worked out for your wing</li>
+        </ul>
+        <div class="split">
+          <figure><a href="analytics-thermals.jpg" target="_blank" rel="noopener"><img src="analytics-thermals.jpg" alt="List of thermals with climb rate and tags such as left early or abandoned" loading="lazy"></a><figcaption>Every thermal, tagged</figcaption></figure>
+          <figure><video controls preload="none" playsinline poster="hero-poster.jpg"><source src="planner-video.mp4" type="video/mp4"></video><figcaption>From low airtime pilot to XC hero (84 s). Music: "Legacy" by Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.</figcaption></figure>
         </div>
-      </div>
+      </section>
+    </div>
+
+    <div class="flag-foot">
+      <a class="btn" href="https://xcintel.run.place" rel="noopener">Open the planner →</a>
+      <a class="btn ghost" href="releases.html">Release notes</a>
+      <p class="note">Logins are currently for club members by invitation. It's a planning aid, not a go/no-go: the decision to fly is always yours. Built with TypeScript, Node and Mapbox, using open weather models and open airspace and site data.</p>
     </div>
   </article>
 
