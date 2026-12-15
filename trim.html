@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line trim check · XC Planner · hiddengain</title>
+<meta name="description" content="Measure your paraglider lines with a laser, compare them with the manufacturer's lengths and see whether your wing is trimmed slow, fast or turning.">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 Q32 6 56 30" fill="none" stroke="#f6c945" stroke-width="7" stroke-linecap="round"/><path d="M32 58 V36 M24 44 L32 36 L40 44" fill="none" stroke="#58c4a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    hiddengain
+  </a>
+  <nav>
+    <a href="index.html#projects">Projects</a>
+    <a href="releases.html">Release notes</a>
+  </nav>
+</header>
+
+<main class="rn">
+  <p class="kicker">XC Planner · new tool</p>
+  <h1>Line trim check</h1>
+  <p class="lede"><b>Is your wing still flying the way it was made to?</b> Measure your lines, compare them with the manufacturer's lengths, and see where your wing is out.</p>
+
+  <figure><img src="trim-verdict.jpg" alt="Trim check summary: D lines are 18 mm shorter than A, the wing is trimmed slow, with readings, lines out of tolerance, worst line and left-right difference"><figcaption>The verdict in plain English, with the numbers behind it. Example wing.</figcaption></figure>
+
+  <section class="rel">
+    <h2>Why it matters</h2>
+    <p>Paraglider lines change with use. Airtime, damp flights and age make them shrink or stretch, usually the rear C and D lines most. A wing that has gone out of trim can launch badly, fly slower and get closer to a parachutal stall, or turn on its own when one side differs from the other. The Line trim check helps you find out before it catches you out.</p>
+  </section>
+
+  <section class="rel">
+    <h2>How it works</h2>
+    <ul>
+      <li><b>Load the line plan:</b> paste your wing's line lengths from the manufacturer's manual. Most layouts work: commas, tabs or spaces, metres or millimetres.</li>
+      <li><b>Measure line by line:</b> hang a constant weight (about 5 kg) on each line and measure with a laser. Type the reading or let a connected laser send it; the page moves on to the next line by itself, and beeps if a reading looks wrong so you can re-check it.</li>
+      <li><b>Keep a record:</b> save several wings, copy one to keep a before-and-after record of a re-trim, edit any value in the full table, and export to CSV.</li>
+    </ul>
+    <figure><img src="trim-measure.jpg" alt="Measure panel: current line A1 left, spec and other side, laser reading box and Save and next button" loading="lazy"><figcaption>Measuring: one line at a time, left then right or alternating.</figcaption></figure>
+  </section>
+
+  <section class="rel">
+    <h2>See the result straight away</h2>
+    <div class="split2">
+      <figure><a href="trim-map.jpg" target="_blank" rel="noopener"><img src="trim-map.jpg" alt="Top view of the wing with each line attachment coloured: blue shorter than spec, red longer, grey within tolerance" loading="lazy"></a><figcaption><b>Wing map:</b> every line coloured. Blue is shorter than spec, red is longer, grey is within your tolerance.</figcaption></figure>
+      <figure><a href="trim-profile.jpg" target="_blank" rel="noopener"><img src="trim-profile.jpg" alt="Trim profile: side view of the wing with each row's deviation from the A row, and bars per row" loading="lazy"></a><figcaption><b>Trim profile:</b> how each row (A, B, C, D, brakes) has moved against the A row, and what that does to the angle of attack.</figcaption></figure>
+    </div>
+    <ul>
+      <li><b>Left against right:</b> the biggest difference between the two sides, which can make a wing turn.</li>
+      <li><b>Loop suggestions:</b> a guide to how many loops would bring a row back, from the length one loop takes up on your maillon.</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <h2>Laser support</h2>
+    <p>Connect a Leica DISTO over Bluetooth in Chrome or Edge on a computer or Android phone. Lasers that work as a Bluetooth keyboard type straight into the page on any device, iPhone included. A calibration step works out your laser's offset from a cord of known length.</p>
+    <p class="note">Bluetooth from a web page isn't supported in Safari or on iPhone. The direct laser connection hasn't been tested with real hardware yet.</p>
+  </section>
+
+  <section class="rel">
+    <h2>Your data</h2>
+    <p>Your measurements stay in your browser. Use <b>Backup</b> to keep a copy or move them to another device.</p>
+  </section>
+
+  <p class="disclaim">A guide to your wing's trim, not a certified line check. Use the manufacturer's trim data and have corrections made or checked by a qualified workshop. Method after the trim-check write-up at <a href="https://adnubes.info/en/paraglider-trim-check-with-we-measure/" rel="noopener">adnubes.info</a> and the <a href="https://we-measure.io" rel="noopener">we-measure.io</a> workflow. Screens show the built-in example wing.</p>
+  <p><a class="btn" href="https://xcintel.run.place" rel="noopener">Open the planner →</a></p>
+  <p class="note">Part of the XC Planner: Menu → Flight tools → Line trim check. Logins are for club members by invitation during the beta.</p>
+</main>
+
+<footer>
+  <p><a href="index.html">← Back to hiddengain</a></p>
+  <p>© 2026 hiddengain</p>
+</footer>
+
+</body>
+</html>

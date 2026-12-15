@@ -144,3 +144,23 @@ footer .small{font-size:.8rem}
 .cmp thead th.me{background:#173a2f;color:var(--green)}
 .cmp .na{color:var(--muted)} .cmp .no{color:#e66767} .cmp .yes{color:var(--green);font-weight:600}
 .card .thumb{border-radius:10px;border:1px solid var(--line);margin:10px 0;background:#fff}
+
+/* cockpit page: its own accent (Vario Lime) */
+body.cockpit{--bg:#0B1114;--panel:#121A1F;--gold:#D8FF1E;--green:#4ADE80;--blue:#38BDF8;background:var(--bg)}
+body.cockpit h1{color:#fff}
+.kicker.ck{font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.8rem;color:var(--muted)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.modes div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:12px}
+.modes b{color:var(--gold)}
+.modes p{margin:6px 0 0;font-size:.9rem;color:#c6d2de}
+.rn code{background:#0b1a22;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.82em;color:var(--blue)}
+.cmp.spec{min-width:0}.cmp.spec th{width:30%}
+@media (max-width:760px){.modes{grid-template-columns:1fr}}
+
+/* trim band + page */
+.trimband{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin-bottom:24px}
+.trimband img{border-radius:12px;border:1px solid var(--line);width:100%}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:800px){.trimband,.split2{grid-template-columns:1fr}}
