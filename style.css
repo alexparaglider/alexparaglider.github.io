@@ -73,3 +73,37 @@ footer .small{font-size:.8rem}
   .card{padding:20px}
   nav a{margin-left:14px}
 }
+
+/* v2: pillars */
+.intro{max-width:52em}
+.trailer{margin:18px 0 8px}
+.trailer video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.pillar{background:rgba(11,20,32,.55);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pillar h3{margin:4px 0 0;font-size:1.3rem}
+.psub{color:var(--muted)!important;margin:0 0 12px;font-style:italic}
+.pnum{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0b1420}
+.pnum.w{background:var(--blue)} .pnum.p{background:var(--gold)} .pnum.a{background:var(--green)}
+.pillar figure{margin:0 0 10px}
+.pillar img,.pillar video{border-radius:10px;border:1px solid var(--line);width:100%}
+.pillar video{aspect-ratio:16/9;background:#000}
+.pillar figcaption{font-size:.78rem;color:var(--muted);margin-top:5px}
+.pillar .feats{font-size:.95rem}
+.split{display:grid;grid-template-columns:1fr;gap:10px}
+.flag-foot{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.flag-foot .note{flex-basis:100%;margin:4px 0 0}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--muted)}
+@media (max-width:1050px){.pillars{grid-template-columns:1fr}}
+
+/* release notes */
+.rn{max-width:860px;margin:0 auto;padding:10px 22px 40px}
+.rn h1{font-size:clamp(2rem,4vw,2.8rem)}
+.rn .rel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:18px 0}
+.rn .rel h2{margin:0;font-size:1.25rem}
+.rn .when{color:var(--gold);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.rn .rel h3{font-size:1rem;margin:14px 0 4px;color:var(--text)}
+.rn .rel ul{margin:4px 0;padding-left:18px;color:#c6d2de}
+.rn .rel li{margin:4px 0}
+.rn .rel li::marker{color:var(--green)}
+.rn .lede{color:#c6d2de}
