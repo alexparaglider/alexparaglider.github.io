@@ -49,8 +49,130 @@
 
 <main id="projects">
 
+  <section class="app-index" aria-labelledby="app-index-title">
+    <div class="app-index-head">
+      <div>
+        <p class="kicker">Project index</p>
+        <h2 id="app-index-title">Find a tool</h2>
+      </div>
+      <p>Jump to a project, app or flight tool.</p>
+    </div>
+    <nav class="app-index-grid" aria-label="Apps and project pages">
+      <a class="app-index-card" href="#planner">
+        <div class="app-index-visual">
+          <img src="planning-route.jpg" alt="" width="1600" height="645" loading="lazy">
+        </div>
+        <div class="app-index-copy">
+          <span class="app-index-status">CLUB BETA · WEB APP</span>
+          <h3>XC Planner</h3>
+          <p>Plan a cross-country day: compare forecasts, check a hill, build a route, review airspace and learn from past flights.</p>
+          <ul class="app-index-features"><li>Weather</li><li>XC routes</li><li>Flight study</li></ul>
+          <span class="app-index-link">Explore project <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="app-index-card" href="#flight-log">
+        <div class="app-index-visual">
+          <img src="log-dashboard.jpg" alt="" width="1160" height="678" loading="lazy">
+        </div>
+        <div class="app-index-copy">
+          <span class="app-index-status">IN THE PLANNER · LOGBOOK</span>
+          <h3>Flight Log</h3>
+          <p>Turn your tracklogs into a private logbook, training record and view of your progress toward the next rating.</p>
+          <ul class="app-index-features"><li>Logbook</li><li>Training</li><li>Progress</li></ul>
+          <span class="app-index-link">View Flight Log details <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="app-index-card" href="trim.html">
+        <div class="app-index-visual">
+          <img src="trim-map.jpg" alt="" width="1230" height="842" loading="lazy">
+        </div>
+        <div class="app-index-copy">
+          <span class="app-index-status">IN THE PLANNER · WING TOOL</span>
+          <h3>Line Trim Check</h3>
+          <p>Measure each line against the maker’s lengths. See where the wing has changed and whether left and right still match.</p>
+          <ul class="app-index-features"><li>Line lengths</li><li>Wing map</li><li>Trim profile</li></ul>
+          <span class="app-index-link">Read the trim guide <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="app-index-card" href="https://claude.ai/artifact/53ZZbdUNKQ87QGsMfWVc4a" target="_blank" rel="noopener noreferrer">
+        <div class="app-index-visual app-index-visual--duel" aria-hidden="true">
+          <svg viewBox="0 0 480 160">
+            <path d="M18 115 C86 103 127 74 193 84 S308 118 462 48" class="duel-track duel-track--gold"/>
+            <path d="M18 132 C93 127 128 96 202 101 S318 135 462 75" class="duel-track duel-track--blue"/>
+            <path d="M123 59 Q160 36 197 59 M132 60L160 82L188 60" class="duel-wing duel-wing--gold"/>
+            <path d="M280 89 Q317 66 354 89 M289 90L317 112L345 90" class="duel-wing duel-wing--blue"/>
+            <text x="30" y="36">SETUP A</text><text x="375" y="132">SETUP B</text>
+          </svg>
+        </div>
+        <div class="app-index-copy">
+          <span class="app-index-status">BETA · BROWSER TOOL</span>
+          <h3>Glide Duel</h3>
+          <p>Compare two wing-and-harness setups in a modeled glide and climb race, then check the final glide to goal. Most performance figures are estimates.</p>
+          <ul class="app-index-features"><li>Wing vs wing</li><li>Task race</li><li>Final glide</li></ul>
+          <span class="app-index-link">Open Glide Duel <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a class="app-index-card" href="cockpit.html">
+        <div class="app-index-visual app-index-visual--cockpit" aria-hidden="true">
+          <svg viewBox="0 0 480 160">
+            <path d="M37 129H443M58 119V41M58 84H443" class="cockpit-gridline"/>
+            <circle cx="133" cy="83" r="49" class="cockpit-dial"/>
+            <path d="M133 43V51M173 83H165M133 123V115M93 83H101" class="cockpit-tick"/>
+            <path d="M133 83L160 62" class="cockpit-needle"/>
+            <circle cx="133" cy="83" r="5" class="cockpit-hub"/>
+            <text x="211" y="70" class="cockpit-value">+2.4</text>
+            <text x="214" y="97" class="cockpit-label">M/S · VARIO</text>
+            <text x="214" y="123" class="cockpit-label">AIRSPACE · LIFT · IGC</text>
+          </svg>
+        </div>
+        <div class="app-index-copy">
+          <span class="app-index-status">PRIVATE TESTING · V3.08 · IPHONE</span>
+          <h3>Flight Cockpit</h3>
+          <p>Use your iPhone as a flight instrument: pair a vario, see nearby lift and airspace, get wire alerts and log flights.</p>
+          <ul class="app-index-features"><li>Vario</li><li>Airspace</li><li>IGC logging</li></ul>
+          <span class="app-index-link">Read about the cockpit <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="app-index-card" href="aeolus.html">
+        <div class="app-index-visual app-index-visual--aeolus">
+          <img src="aeolus-vario.png" alt="" width="800" height="600" loading="lazy">
+        </div>
+        <div class="app-index-copy">
+          <span class="app-index-status">HARDWARE PROTOTYPE</span>
+          <h3>Aeolus</h3>
+          <p>A DIY flight computer with a reflective screen, onboard sensors, GPS and sound for lift and sink.</p>
+          <ul class="app-index-features"><li>Vario</li><li>Speed to fly</li><li>Final glide</li></ul>
+          <span class="app-index-link">See how it works <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="app-index-card" href="cognitive-deck.html">
+        <div class="app-index-visual app-index-visual--deck" role="img" aria-label="Conceptual skill and challenge graph. The diagonal flow channel shows a balance, not a score.">
+          <svg viewBox="0 0 480 180" aria-hidden="true">
+            <path d="M64 145V30M64 145H456" class="deck-axis"/>
+            <path d="M79 119L392 34L407 62L94 136Z" class="deck-lane"/>
+            <path d="M86 127L400 48" class="deck-line"/>
+            <circle cx="245" cy="87" r="14" class="deck-pulse"/>
+            <circle cx="245" cy="87" r="5" class="deck-point"/>
+            <text x="81" y="51" class="deck-zone">SKILL AHEAD</text>
+            <text x="286" y="129" class="deck-zone">CHALLENGE AHEAD</text>
+            <text x="160" y="82" class="deck-label">FLOW CHANNEL</text>
+            <text x="68" y="24" class="deck-axis-label">SKILL ↑</text>
+            <text x="318" y="169" class="deck-axis-label">CHALLENGE →</text>
+          </svg>
+        </div>
+        <div class="app-index-copy">
+          <span class="app-index-status">IN DEVELOPMENT · MOBILE APP</span>
+          <h3>Pilot Cognitive Deck</h3>
+          <p>Set a pre-flight routine and near-term task. XC Flow helps you consider whether the challenge fits your current skill and the day’s conditions, then review the flight after landing.</p>
+          <ul class="app-index-features"><li>XC Flow</li><li>Skill fit</li><li>Debrief</li></ul>
+          <span class="app-index-link">Explore the app <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </nav>
+  </section>
+
   <!-- Flagship -->
-  <article class="card flagship">
+  <article class="card flagship" id="planner">
     <div class="card-head">
       <span class="tag live">Club beta</span>
       <h2>XC Planner <small>web app · laptop, Android and iPhone</small></h2>
@@ -199,7 +321,7 @@
     </article>
 
     <article class="card">
-      <span class="tag test">Private testing · v3.07</span>
+      <span class="tag test">Private testing · v3.08</span>
       <h2>Flight Cockpit</h2>
       <p class="tagline">Free-flight instruments for cross-country paragliding.</p>
       <p>Turns your iPhone and Bluetooth vario into a sunlight-readable soaring instrument: live lift from the Open Glider Network, UK airspace in plan and side view, overhead wire alerts, RASP forecasts and automatic IGC logging.</p>
