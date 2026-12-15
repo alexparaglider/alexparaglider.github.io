@@ -107,3 +107,28 @@ footer .small{font-size:.8rem}
 .rn .rel li{margin:4px 0}
 .rn .rel li::marker{color:var(--green)}
 .rn .lede{color:#c6d2de}
+
+/* flight log card */
+.flightlog{margin-bottom:24px;border-color:#2d3f5a;background:linear-gradient(160deg,#121d33 0%,var(--panel) 45%)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}
+.two .pillar img{margin-bottom:10px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.gallery a{display:block;color:var(--muted);text-decoration:none;font-size:.8rem}
+.gallery img{border-radius:10px;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;object-position:top left;width:100%;margin-bottom:4px}
+@media (max-width:900px){.two{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}}
+
+/* foundation page */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.rung{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.rung b{display:block;font-size:1.05rem;color:var(--text)}
+.rung .lvl{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rung p{margin:6px 0 0;font-size:.9rem;color:#c6d2de}
+.rung.cp .lvl{color:var(--muted)} .rung.fd .lvl{color:var(--blue)} .rung.pi .lvl{color:var(--gold)} .rung.ap .lvl{color:var(--green)}
+.rung.fd{border-color:#2b4a6a}
+.disclaim{font-size:.85rem;color:var(--muted)!important;border-left:3px solid var(--line);padding-left:12px}
+.rn figure{margin:14px 0}
+.rn figure img{border-radius:10px;border:1px solid var(--line);width:100%}
+.rn figcaption{font-size:.8rem;color:var(--muted);margin-top:5px}
+.rn .lessons{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;padding-left:18px;color:#c6d2de}
+.rn video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+@media (max-width:760px){.ladder{grid-template-columns:1fr 1fr}.rn .lessons{grid-template-columns:1fr}}
