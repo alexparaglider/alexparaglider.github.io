@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeolus: a DIY paragliding flight computer · hiddengain</title>
+<meta name="description" content="Aeolus is a home-built, sunlight-readable flight computer for paraglider pilots: fused vario, netto, speed to fly and final glide.">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 Q32 6 56 30" fill="none" stroke="#f6c945" stroke-width="7" stroke-linecap="round"/><path d="M32 58 V36 M24 44 L32 36 L40 44" fill="none" stroke="#58c4a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    hiddengain
+  </a>
+  <nav>
+    <a href="index.html#projects">Projects</a>
+    <a href="releases.html">Release notes</a>
+  </nav>
+</header>
+
+<main class="rn">
+  <span class="tag build">In progress</span>
+  <h1>Aeolus</h1>
+  <p class="lede">A sunlight-readable DIY paragliding flight computer.</p>
+
+  <figure><img src="aeolus-hero.jpg" alt="Artist's impression of the Aeolus flight computer showing its SIV recording page"><figcaption>Artist's impression. The screen content is real output from the firmware; the case shape is illustrative.</figcaption></figure>
+
+  <section class="rel">
+    <h2>What it is</h2>
+    <p>Aeolus is a small flight instrument that a paraglider pilot can build. Its reflective screen stays clear in bright sun and uses very little power. It pairs with an external vario over Bluetooth and has its own GPS, pressure and motion sensors. It shows your climb rate, speed, track and height, beeps for lift and sink, logs your flight, and advises what speed to fly.</p>
+  </section>
+
+  <section class="rel">
+    <h2>The screens</h2>
+    <h3>Flight page</h3>
+    <figure class="lcd"><img src="aeolus-vario.png" alt="Flight page: large climb rate beside a vertical climb and sink scale, altitude, speeds, track, wind arrow and compass" loading="lazy"><figcaption>Sample data. A big climb or sink number beside a vertical scale, with altitude, airspeed, ground speed and track, a wind arrow, a heading compass, netto (the air's own movement) and glide ratio. The status line shows GPS satellites, the link to the external vario and the sound level.</figcaption></figure>
+    <h3>Thermal page</h3>
+    <figure class="lcd"><img src="aeolus-thermal.png" alt="Thermal page: recent circling track on a circle, wind arrow and a marker for the best lift" loading="lazy"><figcaption>Sample data. Your recent track drawn on a circle, with climb, the 20-second average, height and ground speed. It marks the strongest lift of the last turns by distance and bearing, so you can shift your circle toward the core.</figcaption></figure>
+    <h3>Speed to fly</h3>
+    <figure class="lcd"><img src="aeolus-stf.png" alt="Speed to fly page: target speed, change to make, MacCready setting, air mass, headwind and a final glide verdict" loading="lazy"><figcaption>Sample data (layout preview).</figcaption></figure>
+    <ul>
+      <li>In sinking air it tells you to speed up, so you get through bad air quickly.</li>
+      <li>In lift on a glide it tells you to slow down and make the most of it.</li>
+      <li>You choose a MacCready setting: higher means flying faster and stopping only for strong climbs; lower means flying slower, stretching the glide and taking whatever climb you can get.</li>
+      <li>Into a headwind it suggests pushing more bar.</li>
+      <li>On final glide it shows whether you'll reach your goal and at what speed.</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <h2>How the vario works</h2>
+    <p>The vario is where most of the engineering is. The board reads a barometer, an accelerometer and a gyroscope and combines them in a Kalman filter that tracks height, vertical speed and the accelerometer's slowly drifting error. The accelerometer predicts what the height will do next and the barometer corrects it; the gyroscope keeps track of which way is up when the unit tilts. The result is a climb rate that reacts faster than a barometer alone, without the usual filtering lag.</p>
+    <p>Around that sits a lot of supporting software: the Bluetooth link to an external vario, GPS decoding, wind estimation from circling, flight logging, airspace and terrain checks, and a renderer for the 400 × 300 screen. The main program is about 4,000 lines of C++ with over twenty supporting modules. You can choose the vario source in the settings: with the external vario connected, Aeolus uses its readings; without it, the board's own fused vario takes over.</p>
+  </section>
+
+  <section class="rel">
+    <h2>The netto vario</h2>
+    <p>An ordinary vario shows how fast your glider is going up or down, which mixes two things: how the air is moving, and how fast your wing sinks through it. Speed up and your sink rate increases even though the air hasn't changed. Netto removes the glider's own sink at its current airspeed, leaving the movement of the air itself.</p>
+    <p>That matters on a glide. A netto of −1 says the air is sinking whatever your speed, so speed up and get through it; in rising air, slow down and use it. It's the number behind the speed-to-fly page and the final glide check.</p>
+    <p>Aeolus takes netto from the external vario when it's connected. If that isn't available but airspeed is, it works netto out itself by adding the wing's expected sink at that airspeed to the vario reading. With neither, it shows "no netto" and drops the air-mass correction rather than guessing.</p>
+    <h3>Compared with an XC Tracer</h3>
+    <ul>
+      <li><b>Similar:</b> both use sensor fusion for a quick, low-lag vario. The XC Tracer Maxx III combines an IMU, GPS and a pressure sensor; Aeolus uses a barometer, accelerometer and gyroscope.</li>
+      <li><b>Different:</b> the sources checked don't list a netto reading or an airspeed input for the XC Tracer. Aeolus builds its speed advice on netto, with MacCready, headwind and a final glide verdict.</li>
+      <li><b>Also different:</b> the XC Tracer has FLARM, FANET and ADS-L built in and a long battery life. Aeolus has none of those yet, and its battery life hasn't been measured.</li>
+      <li><b>Not unique:</b> netto is an established idea from gliding. What's unusual is having it in a home-built, open instrument tied to speed-to-fly and final glide.</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <h2>How it compares with other flight instruments</h2>
+    <div class="cmpwrap"><table class="cmp">
+      <thead><tr><th></th><th class="me">Aeolus (prototype)</th><th>Syride SYS'Evolution</th><th>XC Tracer Maxx III</th><th>Mipfly OneX</th><th>Skybean S&Oslash;</th></tr></thead>
+      <tbody>
+        <tr><th>Screen</th><td class="me">4.2" reflective LCD, no backlight</td><td>E-ink, 123 × 90 mm</td><td>MIP LCD, 80 × 60 mm</td><td>4.2" reflective LCD, no backlight</td><td>4.2" anti-glare LCD, 400 × 300</td></tr>
+        <tr><th>Vario</th><td class="me">External vario or onboard Kalman filter (baro + accelerometer + gyro)</td><td class="na">?</td><td>Baro, accelerometer, gyro</td><td class="na">?</td><td>Accelerometer + gyro vario, MS5611 barometer</td></tr>
+        <tr><th>Netto</th><td class="me">Yes, from the external vario or worked out from airspeed</td><td class="na">?</td><td class="na">not listed</td><td class="na">?</td><td class="na">not listed</td></tr>
+        <tr><th>Airspace warnings</th><td class="me yes">✓ map + side view</td><td class="yes">✓</td><td class="yes">✓ map + side view</td><td class="yes">✓</td><td>Announced as coming soon</td></tr>
+        <tr><th>IGC flight log</th><td class="me yes">✓ automatic</td><td class="yes">✓</td><td class="yes">✓</td><td class="na">?</td><td class="yes">✓ 1 or 10 Hz</td></tr>
+        <tr><th>Navigation</th><td class="me">Waypoints (.cup), goal navigation, final glide, wind</td><td>Waypoints, routes, tasks</td><td class="no">Competition / XC functions not planned</td><td>Task navigation, wind</td><td>Thermal assistant with wind compensation; no compass; waypoint navigation not listed</td></tr>
+        <tr><th>FLARM / FANET</th><td class="me no">Not yet</td><td class="na">?</td><td class="yes">✓ FLARM, FANET, ADS-L</td><td class="na">?</td><td class="no">Not included</td></tr>
+        <tr><th>Club site maps + competitions</th><td class="me yes">✓ local modules</td><td class="na">not listed</td><td class="na">not listed</td><td class="na">not listed</td><td class="na">not listed</td></tr>
+        <tr><th>SIV recording (G, roll, pitch, 10 Hz)</th><td class="me yes">✓</td><td class="na">not listed</td><td class="na">not listed</td><td class="na">not listed</td><td class="na">not listed</td></tr>
+        <tr><th>Hike &amp; fly screen</th><td class="me yes">✓</td><td class="na">not listed</td><td class="na">not listed</td><td class="na">not listed</td><td class="na">not listed</td></tr>
+        <tr><th>Big-number screens</th><td class="me yes">✓ large and huge</td><td class="na">not listed</td><td class="na">not listed</td><td class="na">not listed</td><td class="na">not listed</td></tr>
+        <tr><th>Battery</th><td class="me">to be measured</td><td>up to 30 h</td><td>60 h+</td><td>20 h+</td><td>60 h (maker's claim)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">? = not confirmed from the sources checked. "Not listed" means not mentioned in those sources, which isn't proof the feature is absent. Competitor details come from published reviews and maker or retailer pages (Skybean S&Oslash; checked 18 Nov 2026); check each maker's current specification.</p>
+  </section>
+
+  <section class="rel">
+    <h2>Other pages and functions</h2>
+    <ul>
+      <li><b>Airspace:</b> a map of nearby airspace with distance and height margins.</li>
+      <li><b>Local pages:</b> take-off, landing and route information for the sites you fly.</li>
+      <li><b>Weather:</b> a summary page for wind and conditions.</li>
+      <li><b>SIV:</b> records G force, roll, pitch, sink rate and height loss during manoeuvre training.</li>
+      <li><b>GPS status:</b> each satellite's signal strength, so you can see why a fix is slow.</li>
+      <li><b>Flight logging:</b> a track log on a memory card, in the standard IGC format.</li>
+      <li><b>Sound:</b> beeps for lift and sink through a small speaker.</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <h2>How it's built</h2>
+    <ul>
+      <li>A 4.2-inch reflective screen, 400 × 300 pixels, on an ESP32-S3 board.</li>
+      <li>A custom circuit board with the pressure sensor, motion sensor, GPS, memory-card connection, keypad socket, speaker connection and a spare serial port for add-ons.</li>
+      <li>Firmware in Arduino C++.</li>
+      <li>A two-part 3D-printed case (front shell and screw-on back plate), designed in code so it can be adjusted quickly.</li>
+      <li>Powered by a single rechargeable 18650 cell.</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <h2>Where it's up to</h2>
+    <p>The hardware and firmware work as prototypes, and the case has been through several printed revisions. Next: more flight testing, and a traffic-warning input through the spare serial port. There's no public release or download yet.</p>
+  </section>
+
+  <p class="note">A hobby prototype, not a certified instrument: fly it alongside your usual one.</p>
+</main>
+
+<footer>
+  <p><a href="index.html">← Back to hiddengain</a></p>
+  <p>© 2026 hiddengain</p>
+</footer>
+
+</body>
+</html>

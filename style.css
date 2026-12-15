@@ -132,3 +132,15 @@ footer .small{font-size:.8rem}
 .rn .lessons{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;padding-left:18px;color:#c6d2de}
 .rn video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
 @media (max-width:760px){.ladder{grid-template-columns:1fr 1fr}.rn .lessons{grid-template-columns:1fr}}
+
+/* aeolus page */
+.rn .lcd img{background:#fff;max-width:560px}
+.cmpwrap{overflow-x:auto}
+.cmp{border-collapse:collapse;width:100%;font-size:.85rem;min-width:720px}
+.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:#c6d2de}
+.cmp thead th{background:#1a2a3a;color:var(--text)}
+.cmp tbody th{color:var(--text);font-weight:600}
+.cmp .me{background:rgba(88,196,160,.10);color:var(--text)}
+.cmp thead th.me{background:#173a2f;color:var(--green)}
+.cmp .na{color:var(--muted)} .cmp .no{color:#e66767} .cmp .yes{color:var(--green);font-weight:600}
+.card .thumb{border-radius:10px;border:1px solid var(--line);margin:10px 0;background:#fff}
