@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hiddengain: paragliding tools built with data</title>
+<meta name="description" content="Tools for paraglider pilots, built by a pilot with a data science background: an XC planner, a glide comparison, a phone cockpit and a DIY flight computer.">
+<meta property="og:title" content="hiddengain">
+<meta property="og:description" content="Paragliding tools that find the lift in the data.">
+<meta property="og:image" content="assets/hero-poster.jpg">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 Q32 6 56 30" fill="none" stroke="#f6c945" stroke-width="7" stroke-linecap="round"/><path d="M32 58 V36 M24 44 L32 36 L40 44" fill="none" stroke="#58c4a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    hiddengain
+  </a>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">Paragliding × data science</p>
+    <h1>Finding the <span>lift you can't see</span></h1>
+    <p class="lede">The vario tells you what the air is doing to you. The hidden gain is what the air is doing on its own, and what the forecast, the terrain and your own tracklogs can tell you before you launch.
+      These are the tools I'm building to find it, written for pilots, not for meteorologists.</p>
+    <a class="btn" href="#projects">See the projects ↓</a>
+  </div>
+  <svg class="hero-art" viewBox="0 0 400 300" aria-hidden="true">
+    <defs>
+      <linearGradient id="th" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#58c4a0" stop-opacity=".0"/><stop offset=".5" stop-color="#58c4a0" stop-opacity=".25"/><stop offset="1" stop-color="#58c4a0" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M150 300 C140 200 170 140 160 40 L240 40 C230 140 260 200 250 300 Z" fill="url(#th)"/>
+    <g fill="#e8eef5" opacity=".9"><ellipse cx="200" cy="40" rx="70" ry="20"/><ellipse cx="170" cy="30" rx="35" ry="20"/><ellipse cx="225" cy="26" rx="38" ry="22"/></g>
+    <path d="M60 260 C110 250 150 230 175 200 S215 140 205 120 S180 100 195 85" fill="none" stroke="#f6c945" stroke-width="2.5" stroke-dasharray="5 6"/>
+    <g transform="translate(195 82)"><path d="M-22 0 Q0 -14 22 0" fill="none" stroke="#f6c945" stroke-width="5" stroke-linecap="round"/><path d="M-20 1 L0 18 M20 1 L0 18 M0 -6 L0 18" stroke="#e8eef5" stroke-width=".8"/><circle cx="0" cy="20" r="3" fill="#ff8a3d"/></g>
+    <path d="M0 300 Q100 250 200 270 T400 255 V300 Z" fill="#1d3a2e"/>
+  </svg>
+</section>
+
+<main id="projects">
+
+  <!-- Flagship -->
+  <article class="card flagship">
+    <div class="card-head">
+      <span class="tag live">Club beta</span>
+      <h2>XC Planner <small>web app</small></h2>
+      <p class="tagline">Plan the day, read the sky, learn from every flight.</p>
+    </div>
+    <div class="flag-grid">
+      <div>
+        <p>A web planner for cross-country paragliding. It turns forecasts, site guides and your own tracklogs into a plain-English story of the day: which sites work and when, how high the thermals go, where rain and fronts are coming from, and what to watch for in the air.
+          After you land, it reads your flight back to you and helps you train for the next one.</p>
+        <ul class="feats">
+          <li><b>Flyable today?</b> Sites checked against wind direction, strength and gusts, with a map you can scrub through the day.</li>
+          <li><b>The day as a story:</b> hour by hour, from first thermals to sea breeze, cloudbase and overdevelopment.</li>
+          <li><b>Rain radar and a watch list</b> for showers, fronts, damp air and wind picking up.</li>
+          <li><b>Flight log and logbook</b> with training records, challenges, and airspeed from instruments that log it.</li>
+          <li><b>Interactive lessons:</b> thermal triggers, turn circles and climb, worked out for your wing.</li>
+          <li><b>Sites around the world:</b> the UK plus trip regions in Spain, the Alps, New Zealand, Mexico and South Africa.</li>
+        </ul>
+        <p class="meta">Built with TypeScript, Node and Mapbox, using open weather models and open airspace and site data.</p>
+        <a class="btn" href="https://xcintel.run.place" rel="noopener">Open the planner →</a>
+        <p class="note">Logins are currently for club members by invitation. It's a planning aid, not a go/no-go: the decision to fly is always yours.</p>
+      </div>
+      <div class="media">
+        <video controls preload="none" playsinline poster="assets/hero-poster.jpg">
+          <source src="assets/planner-video.mp4" type="video/mp4">
+        </video>
+        <p class="credit">Music: "Legacy" by Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Some figures in the video are example data.</p>
+        <div class="shots">
+          <figure><img src="assets/planner-map.jpg" alt="Map of coastal sites marked fly, check or no-fly, with wind arrows" loading="lazy"><figcaption>Pick a time: sites and wind across the day</figcaption></figure>
+          <figure><img src="assets/planner-thermal.jpg" alt="Turn-circle calculator comparing bank angles and climb" loading="lazy"><figcaption>Turn circles, worked out for your wing</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="grid">
+
+    <article class="card">
+      <span class="tag beta">Beta</span>
+      <h2>Glide Duel</h2>
+      <p class="tagline">Wing versus wing, harness versus harness, glide by glide.</p>
+      <p>Compare two setups (wing, size, weight and harness) and see which glides further, climbs better and gets round a task first. Pick the day, the wind and your speed, and get a plain-English verdict, an animated race and a final glide check.</p>
+      <ul class="feats">
+        <li>Head-to-head wings and harnesses, from pods to full fairings</li>
+        <li>Animated long-glide race: who makes the next climb</li>
+        <li>Final glide: will you make goal, and how much bar</li>
+        <li>Cost per gain: upgrades ranked by cost per 1% of XC speed</li>
+        <li>Tune it from your own IGC files, processed in your browser</li>
+      </ul>
+      <p class="meta">HTML, JavaScript, Canvas and SVG, with a physics-based glide and climb model that runs in the browser.</p>
+      <a class="btn small" href="https://claude.ai/artifact/53ZZbdUNKQ87QGsMfWVc4a" rel="noopener">Try Glide Duel →</a>
+      <p class="note">Most speed and glide figures are still estimates, not measured data.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag test">Private testing</span>
+      <h2>Flight Cockpit</h2>
+      <p class="tagline">A paragliding cockpit in your pocket.</p>
+      <p>An iPhone instrument panel showing climb, altitude, speed, wind and nearby airspace on a live map. It works with a Bluetooth vario or the phone's own sensors, records your flights and warns you when you're low or close to restricted airspace.</p>
+      <ul class="feats">
+        <li>Vario with audio, from Bluetooth or the phone's sensors</li>
+        <li>Map with airspace warnings, thermal and wind info, and a low-save helper</li>
+        <li>Automatic flight start, stop and save, in standard IGC format</li>
+        <li>Rearrangeable fields, light and dark themes, big-instrument views</li>
+        <li>Logbook and a simple glasses display mode</li>
+      </ul>
+      <p class="meta">Expo and React Native with TypeScript, Mapbox and Bluetooth LE.</p>
+      <p class="note">In private testing on TestFlight. No public download yet.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag build">In progress</span>
+      <h2>Aeolus</h2>
+      <p class="tagline">A sunlight-readable DIY flight computer.</p>
+      <p>A small instrument you build yourself. It shows climb, speed, position and glide on a screen you can read in bright sun, beeps for lift and sink, advises what speed to fly, and tells you whether you'll make your destination.</p>
+      <ul class="feats">
+        <li>Vario with audio for lift and sink</li>
+        <li>Speed-to-fly that adapts to sink, lift, headwind and MacCready</li>
+        <li>Final glide: will you reach goal, and at what speed</li>
+        <li>GPS logging to a memory card, with a satellite status page</li>
+        <li>Bluetooth to an external vario; four-key keypad for one hand</li>
+      </ul>
+      <p class="meta">Arduino C++ on an ESP32-S3 with a reflective LCD, a custom board with pressure, motion and GPS sensors, and a 3D-printed case.</p>
+      <p class="note">Prototype electronics and case under test.</p>
+    </article>
+
+  </div>
+</main>
+
+<section id="about" class="about">
+  <h2>Why "hidden gain"?</h2>
+  <p>On every glide there's lift you never notice: the air rising around you that your vario quietly hides inside its sink number. Good pilots learn to feel it; data can help you see it.
+    I fly paragliders in the north of England and used to work as a data scientist. These projects are where those two meet: forecasts made readable, tracklogs turned into lessons, and instruments that tell you what matters in the moment.</p>
+  <p>Everything here is a work in progress, built for learning and shared free while it's in beta. None of it replaces your own judgement, a proper briefing or a qualified instructor.</p>
+</section>
+
+<footer>
+  <p>© 2026 hiddengain</p>
+  <p class="small">Weather, site and map data in each tool come from their own credited sources; see the credits inside each one.</p>
+</footer>
+
+</body>
+</html>
