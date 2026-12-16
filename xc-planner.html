@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XC Planner · Weather, routes and flight study · hiddengain</title>
+<meta name="description" content="The XC Planner web app brings together weather forecasts, cross-country routes, post-flight study, a private flight log, line trim checks and Glide Duel.">
+<meta property="og:title" content="XC Planner · hiddengain">
+<meta property="og:description" content="Weather, planning and flight analysis for cross-country paraglider pilots.">
+<meta property="og:image" content="weather-map.jpg">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 Q32 6 56 30" fill="none" stroke="#f6c945" stroke-width="7" stroke-linecap="round"/><path d="M32 58 V36 M24 44 L32 36 L40 44" fill="none" stroke="#58c4a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    hiddengain
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#projects">Project index</a>
+    <a href="releases.html">Release notes</a>
+  </nav>
+</header>
+
+<main class="planner-main">
+  <section class="planner-intro card flagship" id="planner" aria-labelledby="planner-title">
+    <span class="tag live">Club beta · web app</span>
+    <h1 id="planner-title">XC Planner</h1>
+    <p class="tagline">Every sky. Every flight. Weather, planning and analytics in one place.</p>
+    <p class="intro">A cross-country planner for paraglider pilots. It turns every weather model, site guides and your own tracklogs into plain English: whether your hill works today and why, where the day could take you, and what your last flight can teach you about the next one.</p>
+
+    <div class="planner-jump" aria-label="On this page">
+      <a href="#weather">Weather</a>
+      <a href="#planning">Planning</a>
+      <a href="#flight-review">Flight review</a>
+      <a href="#flight-log">Flight Log</a>
+      <a href="#line-trim">Line Trim Check</a>
+      <a href="#glide-duel">Glide Duel</a>
+    </div>
+
+    <div class="trailer">
+      <video controls preload="none" playsinline poster="trailer-poster.jpg">
+        <source src="xc-planner-trailer.mp4" type="video/mp4">
+      </video>
+      <p class="credit">The trailer (3½ min). Original score. Some screens show example data.</p>
+    </div>
+
+    <div class="flag-foot">
+      <a class="btn" href="https://xcintel.run.place" rel="noopener">Open the planner →</a>
+      <a class="btn ghost" href="releases.html">Release notes</a>
+      <p class="note">Logins are currently for club members by invitation. It's a planning aid, not a go/no-go: the decision to fly is always yours. Built with TypeScript, Node and Mapbox, using open weather models and open airspace and site data.</p>
+    </div>
+  </section>
+
+  <section class="pillars planner-pillars" aria-label="XC Planner overview">
+    <article class="pillar" id="weather">
+      <div class="pnum w">1</div>
+      <h2>Weather</h2>
+      <p class="psub">Will my hill work, when, and why?</p>
+      <figure><a href="weather-map.jpg" target="_blank" rel="noopener"><img src="weather-map.jpg" alt="Weather map of North Yorkshire sites with wind and a plain-English explanation panel" loading="lazy"></a><figcaption>Weather map: every site, every model, with the “why” written out</figcaption></figure>
+      <section class="weather-story-feature" id="weather-story" aria-labelledby="weather-story-title">
+        <h3 id="weather-story-title">Cross-weather analysis</h3>
+        <p>An AI-generated update compares all available weather models, then connects wind, cloud, inversions, moisture and timing into a cause-and-effect story across the day. The model spread and map stay visible alongside the explanation, so pilots can check the evidence behind the likely flying windows.</p>
+        <figure class="story-figure">
+          <a href="xc-planner-weather-story-analysis.jpg" target="_blank" rel="noopener"><img src="xc-planner-weather-story-analysis.jpg" alt="XC Planner weather-analysis screen with a Yorkshire map, AI-generated weather story, model comparison and wind by height" width="2000" height="1144" loading="lazy"></a>
+          <figcaption>Example screen: weather story, model comparison and map together. Values are from the captured forecast, not current conditions.</figcaption>
+        </figure>
+      </section>
+      <ul class="feats">
+        <li><b>Every weather model side by side</b>, plus RASP and 560+ live wind stations</li>
+        <li><b>Wind at take-off height</b>, rated for your hill and your wing</li>
+        <li><b>The story of the day</b>: inversion, thermals, sea breeze, when it switches on and off</li>
+        <li><b>Rain radar and a watch list</b> for showers, fronts, damp air and wind picking up</li>
+        <li>Skew-T, wind by height, rotor and shear warnings, 10-day outlook</li>
+      </ul>
+      <figure><a href="weather-story.jpg" target="_blank" rel="noopener"><img src="weather-story.jpg" alt="Story of the day chart: sun, air layer, wind, moisture and flying windows by hour" loading="lazy"></a><figcaption>The story of the day, hour by hour</figcaption></figure>
+      <figure class="story-figure"><a href="planner-multi-model-wind.jpg" target="_blank" rel="noopener"><img src="planner-multi-model-wind.jpg" alt="XC Planner web view comparing wind profiles and several weather models at different heights" loading="lazy"></a><figcaption>Compare model spread and wind by height.</figcaption></figure>
+      <figure class="story-figure"><a href="planner-site-forecast-example.jpg" target="_blank" rel="noopener"><img src="planner-site-forecast-example.jpg" alt="XC Planner web page showing a site forecast, today and tomorrow summaries, a live wind-station reading and a multi-day forecast; example data" loading="lazy"></a><figcaption>XC Planner web app: a page for each site, with today and tomorrow summaries, a live station reading and a five-day forecast. Example data.</figcaption></figure>
+    </article>
+
+    <article class="pillar" id="planning">
+      <div class="pnum p">2</div>
+      <h2>Planning</h2>
+      <p class="psub">Where could today take me?</p>
+      <figure><a href="planning-route.jpg" target="_blank" rel="noopener"><img src="planning-route.jpg" alt="XC route with turnpoints over airspace, NOTAMs and a thermal strength map" loading="lazy"></a><figcaption>Route, scoring, airspace and today's NOTAMs</figcaption></figure>
+      <ul class="feats">
+        <li><b>Plan a route</b> by hand or let it suggest one: distance, triangle score and time in the air</li>
+        <li><b>Airspace and NOTAMs</b> along the line, with a thermal-strength map underneath</li>
+        <li><b>XC sat-nav</b>: lift spots and the fastest, highest or shortest way to a goal</li>
+        <li><b>Thermal triggers</b>: where climbs on similar days really came from</li>
+        <li>Sites in 10 countries, from the UK to New Zealand, Mexico and South Africa</li>
+      </ul>
+      <figure><a href="planning-triggers.jpg" target="_blank" rel="noopener"><img src="planning-triggers.jpg" alt="Thermal triggers map with climb areas and a vertical profile" loading="lazy"></a><figcaption>Thermal triggers: climbs traced back to the ground</figcaption></figure>
+    </article>
+
+    <article class="pillar" id="analytics">
+      <div class="pnum a">3</div>
+      <h2>Analytics</h2>
+      <p class="psub">What did my flight teach me?</p>
+      <figure><a href="analytics-stats.jpg" target="_blank" rel="noopener"><img src="analytics-stats.jpg" alt="Two flights compared side by side: airtime, heights, climb, glide ratio" loading="lazy"></a><figcaption>Flight Study: two flights compared, number by number</figcaption></figure>
+      <ul class="feats">
+        <li><b>Every climb judged</b>: rate, height gained, and whether you left early</li>
+        <li><b>3D replay</b> with the forecast for that day laid over the flight</li>
+        <li><b>Flight log</b>: logbook, training record, challenges and progression</li>
+        <li><b>Airspeed and wind</b> from instruments that record them</li>
+        <li>Interactive lessons: thermals, turn circles and climb, worked out for your wing</li>
+      </ul>
+      <div class="split">
+        <figure><a href="analytics-thermals.jpg" target="_blank" rel="noopener"><img src="analytics-thermals.jpg" alt="List of thermals with climb rate and tags such as left early or abandoned" loading="lazy"></a><figcaption>Every thermal, tagged</figcaption></figure>
+        <figure><video controls preload="none" playsinline poster="hero-poster.jpg"><source src="planner-video.mp4" type="video/mp4"></video><figcaption>From low airtime pilot to XC hero (84 s). Music: “Legacy” by Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.</figcaption></figure>
+      </div>
+    </article>
+  </section>
+
+  <section class="card planner-section" id="flight-review">
+    <p class="kicker">XC Planner · post-flight study</p>
+    <h2>Flight review after landing</h2>
+    <p class="section-lede">Follow a recorded flight, inspect climbs and glides, and use modeled alternatives as questions for reflection—not in-flight instructions. This is the XC Planner web app, separate from the Flight Cockpit iPhone app.</p>
+
+    <section class="rel">
+      <h3>Choose a flight, then replay it</h3>
+      <p>Move from selecting a flight to studying it over terrain with the track, altitude and weather context together.</p>
+      <div class="story-gallery">
+        <figure>
+          <a href="planner-rewind-flight-selection.jpg" target="_blank" rel="noopener"><img src="planner-rewind-flight-selection.jpg" alt="XC Planner web flight-review screen before flights are selected, with controls for club flights, files or a link" loading="lazy"></a>
+          <figcaption>1 · Choose club flights, a private file or an IGC link to study.</figcaption>
+        </figure>
+        <figure>
+          <a href="planner-rewind-loaded-flight.jpg" target="_blank" rel="noopener"><img src="planner-rewind-loaded-flight.jpg" alt="XC Planner web flight-review screen with a selected flight loaded in 3D, segment markers and weather context" loading="lazy"></a>
+          <figcaption>2 · Study a loaded flight with its track and day-specific weather context.</figcaption>
+        </figure>
+        <figure>
+          <a href="planner-3d-flight-replay.jpg" target="_blank" rel="noopener"><img src="planner-3d-flight-replay.jpg" alt="XC Planner 3D flight replay over satellite terrain, with the track and climbs traced through the landscape" loading="lazy"></a>
+          <figcaption>Replay the recorded flight over terrain and connect climbs with their ground triggers.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="rel">
+      <h3>Inspect one segment at a time</h3>
+      <p>Use track-derived values to examine each glide or climb. Weather and model context stays distinct from what the recorded track measures.</p>
+      <div class="story-gallery">
+        <figure>
+          <a href="planner-segment-analysis.jpg" target="_blank" rel="noopener"><img src="planner-segment-analysis.jpg" alt="XC Planner segment analysis with track-derived speed, glide, sink, height and distance alongside archived weather context" loading="lazy"></a>
+          <figcaption>Segment analysis separates recorded performance from archived model context.</figcaption>
+        </figure>
+        <figure>
+          <a href="planner-what-if-comparison.jpg" target="_blank" rel="noopener"><img src="planner-what-if-comparison.jpg" alt="XC Planner modeled comparison of glide precision, speed-bar performance and climb patience against a recorded flight" loading="lazy"></a>
+          <figcaption>Modeled alternatives show trade-offs, not prescriptions or guaranteed improvements.</figcaption>
+        </figure>
+      </div>
+      <p class="analytics-review">A pilot might look for patterns such as leaving climbs early, not fully using a strong climb, or choosing a glide speed that did not fit the day. Comparing more efficient circling, leaving sooner or faster transitions can raise questions; it cannot decide what the pilot should have done.</p>
+    </section>
+
+    <section class="rel">
+      <h3>How the planner presents its models</h3>
+      <p>The following illustrations explain the kinds of models used around forecasting, lift spots and route planning. They are not validation results.</p>
+      <div class="story-gallery">
+        <figure>
+          <a href="planner-model-explainer-schematic.jpg" target="_blank" rel="noopener"><img src="planner-model-explainer-schematic.jpg" alt="Schematic explanation of analogue forecasting, partial pooling, terrain thermal triggers and route odds; illustrations are not real data" loading="lazy"></a>
+          <figcaption>Mathematical illustrations are schematic, not real data, and do not demonstrate proven accuracy.</figcaption>
+        </figure>
+        <figure>
+          <a href="planner-overview-illustration.jpg" target="_blank" rel="noopener"><img src="planner-overview-illustration.jpg" alt="Illustrated XC Planner overview combining historical analogues, lift spots, terrain triggers and route alternatives" loading="lazy"></a>
+          <figcaption>The “78% route success” figure is illustrative only, not a measured result.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <p class="disclaim">This is post-flight study, not live cockpit advice. Measurements, archived forecasts and model estimates are different kinds of evidence; review them accordingly.</p>
+  </section>
+
+  <section class="card planner-section image-story" id="experimental-forecasts">
+    <p class="when">XC Planner · experimental forecast visualisations</p>
+    <h2>3D views of wind and the flight envelope</h2>
+    <p>These are exploratory views of forecast wind and gusts. They are not current observations, measured wing limits or go/no-go advice.</p>
+    <div class="story-gallery story-gallery--three">
+      <figure>
+        <a href="cayley-flight-envelope-experimental.jpg" target="_blank" rel="noopener"><img src="cayley-flight-envelope-experimental.jpg" alt="Experimental three-dimensional forecast envelope showing wind and gust exposure relative to a wing's limits" loading="lazy"></a>
+        <figcaption>Flight-envelope concept: forecast wind and gust exposure.</figcaption>
+      </figure>
+      <figure>
+        <a href="cayley-wind-ribbon-profile.jpg" target="_blank" rel="noopener"><img src="cayley-wind-ribbon-profile.jpg" alt="Experimental 3D wind ribbon showing forecast wind direction and strength through the vertical profile" loading="lazy"></a>
+        <figcaption>Wind ribbon: one example of forecast wind through the vertical profile.</figcaption>
+      </figure>
+      <figure>
+        <a href="cayley-wind-ribbon-example-state.jpg" target="_blank" rel="noopener"><img src="cayley-wind-ribbon-example-state.jpg" alt="Second example state of the experimental 3D wind ribbon, with a later forecast hour and updated wind and gust values" loading="lazy"></a>
+        <figcaption>A second selected forecast hour, with updated forecast values.</figcaption>
+      </figure>
+    </div>
+    <p class="disclaim">Experimental forecast visualisations only. Check current club guidance, site rules and conditions, and make your own assessment.</p>
+  </section>
+
+  <section class="card flightlog planner-section" id="flight-log">
+    <span class="tag live">Part of the XC Planner · logbook</span>
+    <h2>The Flight log</h2>
+    <p class="tagline">From your first hour after Club Pilot to your hundredth XC.</p>
+    <p class="intro">Upload your tracklogs and the Flight log does the bookkeeping: logbook, training record, badges, challenges and progress towards your next rating. It's private to you: other pilots never see your log, notes or ratings.</p>
+
+    <div class="two">
+      <section class="pillar">
+        <h3>🪂 Low airtime pilots</h3>
+        <p class="psub">Just got your CP? Build hours with a plan.</p>
+        <a href="foundation.html"><img src="log-foundation.jpg" alt="Foundation checklist with exercises ticked from the logbook" loading="lazy"></a>
+        <ul class="feats">
+          <li><b>BHPA Foundation, Pilot and Advanced Pilot checklists</b>, ticked automatically from your flights where they can be counted</li>
+          <li><b>Coach sign-offs</b> recorded against each exercise</li>
+          <li><b>Currency</b>: how recently you've flown, at a glance</li>
+          <li><b>Winter challenges</b>: ground handling, top landings, new sites, the Pilot exam</li>
+          <li><b>Lessons</b> on thermals, inversions, sea breeze and reading the sky</li>
+        </ul>
+        <a class="btn small" href="foundation.html">For low airtime pilots →</a>
+      </section>
+
+      <section class="pillar">
+        <h3>🦅 Experienced pilots</h3>
+        <p class="psub">Find the seconds and the metres you're leaving behind.</p>
+        <a href="log-training.jpg" target="_blank" rel="noopener"><img src="log-training.jpg" alt="Training record with trends for turn time, centring, climb efficiency and thermals left early" loading="lazy"></a>
+        <ul class="feats">
+          <li><b>Training record</b>: turn time, centring, climb efficiency, thermals topped out or left early, trending over your recent flights</li>
+          <li><b>Your circles against the best</b>: turn time compared with what top XC pilots fly</li>
+          <li><b>Airspeed, bank and wind</b> from instruments that record them</li>
+          <li><b>Personal records, 32 badges</b> and custom challenges (320 km from take-off, anyone?)</li>
+          <li><b>Logbook cards</b> with map, wind, wing and climbs, plus CSV export</li>
+        </ul>
+        <a href="log-turnband.jpg" target="_blank" rel="noopener"><img src="log-turnband.jpg" alt="Turn time band: best XC under 20 seconds, tight under 25, typical 25 to 32" loading="lazy"></a>
+      </section>
+    </div>
+
+    <div class="gallery">
+      <a href="log-cards.jpg" target="_blank" rel="noopener"><img src="log-cards.jpg" alt="Logbook cards with map, wind and climbs" loading="lazy"><span>Logbook</span></a>
+      <a href="log-badges.jpg" target="_blank" rel="noopener"><img src="log-badges.jpg" alt="Badges earned for hours, climbs, distance and sites" loading="lazy"><span>Badges</span></a>
+      <a href="log-challenges.jpg" target="_blank" rel="noopener"><img src="log-challenges.jpg" alt="Personal challenges with progress and deadlines" loading="lazy"><span>Challenges</span></a>
+      <a href="log-dashboard.jpg" target="_blank" rel="noopener"><img src="log-dashboard.jpg" alt="Dashboard with flying days, currency, hours by year and flight lengths" loading="lazy"><span>Dashboard</span></a>
+    </div>
+  </section>
+
+  <section class="card trimband planner-section" id="line-trim">
+    <div class="tb-text">
+      <span class="tag beta">Experimental · part of the XC Planner</span>
+      <h2>Line trim check</h2>
+      <p class="tagline">Measure your lines. See where your wing is out.</p>
+      <p>Measure every line with a laser and compare it with the manufacturer's lengths. A colour map of the wing shows which lines have shrunk or stretched, a trim profile shows whether it's now trimmed slow or fast, and left against right shows if it will want to turn. Works with a Leica DISTO over Bluetooth, or type the readings in.</p>
+      <a class="btn small" href="trim.html">Read the full trim guide →</a>
+    </div>
+    <a class="tb-img" href="trim.html"><img src="trim-map.jpg" alt="Wing map with lines coloured by how far they are from spec" loading="lazy"></a>
+  </section>
+
+  <section class="card planner-section" id="glide-duel">
+    <span class="tag beta">Fun browser comparison</span>
+    <h2>Glide Duel</h2>
+    <p class="tagline">Wing versus wing, harness versus harness, glide by glide.</p>
+    <p>Compare two setups (wing, size, weight and harness) and see which glides further, climbs better and gets round a task first. Pick the day, the wind and your speed, and get a plain-English verdict, an animated race and a final glide check.</p>
+    <ul class="feats">
+      <li>Head-to-head wings and harnesses, from pods to full fairings</li>
+      <li>Animated long-glide race: who makes the next climb</li>
+      <li>Final glide: will you make goal, and how much bar</li>
+      <li>Cost per gain: upgrades ranked by cost per 1% of XC speed</li>
+      <li>Tune it from your own IGC files, processed in your browser</li>
+    </ul>
+    <p class="meta">HTML, JavaScript, Canvas and SVG, with a physics-based glide and climb model that runs in the browser.</p>
+    <a class="btn small" href="https://claude.ai/artifact/53ZZbdUNKQ87QGsMfWVc4a" target="_blank" rel="noopener noreferrer">Try Glide Duel →</a>
+    <p class="note">Most speed and glide figures are still estimates, not measured data.</p>
+  </section>
+
+  <p class="disclaim">The XC Planner is a planning and learning aid, not a go/no-go tool. Forecasts can be uncertain and conditions can change; use current briefings, local knowledge and your own judgement.</p>
+</main>
+
+<footer>
+  <p><a href="index.html">← Back to the project index</a></p>
+  <p>© 2026 hiddengain</p>
+  <p class="small">Weather, site and map data are credited in the relevant tool.</p>
+</footer>
+
+</body>
+</html>

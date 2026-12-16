@@ -31,7 +31,7 @@
 </header>
 
 <main class="rn">
-  <span class="tag test">Private testing · v3.07</span>
+  <span class="tag test">TestFlight · private testing</span>
   <h1>Flight Cockpit</h1>
   <p class="lede">Free-flight instruments for cross-country paragliding. The app turns an iPhone into a sunlight-readable cockpit and connects it to a compatible Bluetooth vario or the phone’s own sensors.</p>
 
@@ -71,30 +71,82 @@
 
   <section class="rel">
     <h2>Built for iPhone</h2>
-    <p>The app is built with React Native, Expo, TypeScript, Mapbox and Bluetooth LE. The current private-testing build is version 3.07.</p>
+    <p>The app is built with React Native, Expo, TypeScript, Mapbox and Bluetooth LE. It is currently being tested on TestFlight.</p>
   </section>
 
   <section class="rel image-story" aria-labelledby="cockpit-screen-title">
     <p class="when">Flight Cockpit · iPhone app</p>
-    <h2 id="cockpit-screen-title">Screens from the current cockpit app</h2>
-    <p>These images show Flight Cockpit on iPhone. They are separate from the XC Planner web app and its flight-review screens.</p>
-    <div class="story-gallery">
-      <figure>
-        <a href="cockpit-landing-advisory.jpg" target="_blank" rel="noopener"><img src="cockpit-landing-advisory.jpg" alt="Current Flight Cockpit iPhone screen with a shortlist of possible landing fields and a map" loading="lazy"></a>
-        <figcaption><b>Landing fields.</b> A shortlist is advisory only; it cannot determine whether a field is safe. Landing safely comes first.</figcaption>
-      </figure>
-      <figure>
-        <a href="cockpit-speed-to-fly.jpg" target="_blank" rel="noopener"><img src="cockpit-speed-to-fly.jpg" alt="Current Flight Cockpit iPhone speed-to-fly screen showing an uncertainty marker and a missing wind estimate" loading="lazy"></a>
-        <figcaption><b>Speed to fly.</b> The screen shows uncertainty and makes the missing wind estimate explicit.</figcaption>
-      </figure>
-      <figure>
-        <a href="cockpit-low-save.jpg" target="_blank" rel="noopener"><img src="cockpit-low-save.jpg" alt="Current Flight Cockpit iPhone low-save screen comparing nearby lift and a landing fallback" loading="lazy"></a>
-        <figcaption><b>Low save.</b> Nearby lift and landing information are advisory; neither guarantees a safe outcome.</figcaption>
-      </figure>
-      <figure>
-        <a href="cockpit-thermal-simulation.jpg" target="_blank" rel="noopener"><img src="cockpit-thermal-simulation.jpg" alt="Simulated Flight Cockpit thermal-assistant walkthrough, explicitly marked as having no GPS and not being live" loading="lazy"></a>
-        <figcaption><b>Thermal assistant walkthrough.</b> Simulated only: no GPS, not live and not evidence of an actual thermal.</figcaption>
-      </figure>
+    <h2 id="cockpit-screen-title">Original screens from the TestFlight app</h2>
+    <p>These screenshots show Flight Cockpit on iPhone, including in-flight instruments, its logbook and historical replay, and setup controls. They are separate from the XC Planner web app. Captured values and GPS states are examples, not a live flight feed.</p>
+
+    <div class="cockpit-screen-group">
+      <h3>In-flight instruments</h3>
+      <div class="story-gallery">
+        <figure>
+          <a href="flight-cockpit-live-instruments.png" target="_blank" rel="noopener"><img src="flight-cockpit-live-instruments.png" alt="Flight Cockpit TestFlight screen showing a map, instrument tiles, GPS status and an airspace status banner" loading="lazy"></a>
+          <figcaption><b>Map-led cockpit.</b> Instrument tiles and status banners show the information available in this captured screen.</figcaption>
+        </figure>
+        <figure>
+          <a href="flight-cockpit-thermal-inset.png" target="_blank" rel="noopener"><img src="flight-cockpit-thermal-inset.png" alt="Flight Cockpit screen with a thermal inset, climb and sink scale, and no estimate available" loading="lazy"></a>
+          <figcaption><b>Thermal inset.</b> The captured view shows lift context while clearly reporting that no estimate is available.</figcaption>
+        </figure>
+        <figure>
+          <a href="cockpit-speed-to-fly.jpg" target="_blank" rel="noopener"><img src="cockpit-speed-to-fly.jpg" alt="Flight Cockpit iPhone speed-to-fly screen showing an uncertainty marker and a missing wind estimate" loading="lazy"></a>
+          <figcaption><b>Speed to fly.</b> The screen shows uncertainty and makes the missing wind estimate explicit.</figcaption>
+        </figure>
+        <figure>
+          <a href="cockpit-low-save.jpg" target="_blank" rel="noopener"><img src="cockpit-low-save.jpg" alt="Flight Cockpit iPhone low-save screen comparing nearby lift and a landing fallback" loading="lazy"></a>
+          <figcaption><b>Low save.</b> Nearby lift and landing information are advisory; neither guarantees a safe outcome.</figcaption>
+        </figure>
+        <figure>
+          <a href="cockpit-landing-advisory.jpg" target="_blank" rel="noopener"><img src="cockpit-landing-advisory.jpg" alt="Flight Cockpit iPhone screen with a shortlist of possible landing fields and a map" loading="lazy"></a>
+          <figcaption><b>Landing fields.</b> A shortlist is advisory only; it cannot determine whether a field is safe. Landing safely comes first.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="cockpit-screen-group">
+      <h3>Logbook and flight replay</h3>
+      <div class="story-gallery">
+        <figure>
+          <a href="flight-cockpit-logbook.png" target="_blank" rel="noopener"><img src="flight-cockpit-logbook.png" alt="Flight Cockpit historical flights logbook with IGC import, planner sync, site lookup and flight totals" loading="lazy"></a>
+          <figcaption><b>Logbook.</b> Import IGC files, review flight totals, and manage site lookup and planner sync.</figcaption>
+        </figure>
+        <figure>
+          <a href="flight-cockpit-flight-record.png" target="_blank" rel="noopener"><img src="flight-cockpit-flight-record.png" alt="Flight Cockpit flight record with duration, altitude, speed, climb and sink statistics, site details and a route map" loading="lazy"></a>
+          <figcaption><b>Flight record.</b> Review track-derived statistics and site details; unavailable recording values remain marked unknown.</figcaption>
+        </figure>
+        <figure>
+          <a href="flight-cockpit-flight-replay.png" target="_blank" rel="noopener"><img src="flight-cockpit-flight-replay.png" alt="Flight Cockpit historical flight replay with a map track and altitude, vario, speed and sink charts" loading="lazy"></a>
+          <figcaption><b>Historical replay.</b> The app labels this as historical analysis and distinguishes recorded track data from live instruments.</figcaption>
+        </figure>
+        <figure>
+          <a href="flight-cockpit-flight-performance.png" target="_blank" rel="noopener"><img src="flight-cockpit-flight-performance.png" alt="Flight Cockpit flight performance summary with thermal, glide, distance and speed metrics derived from a GPS track" loading="lazy"></a>
+          <figcaption><b>Flight performance.</b> A track-derived summary of thermals, glides, distance and speed, with limitations called out in the app.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="cockpit-screen-group">
+      <h3>Setup and advanced demos</h3>
+      <div class="story-gallery">
+        <figure>
+          <a href="flight-cockpit-flight-menu.png" target="_blank" rel="noopener"><img src="flight-cockpit-flight-menu.png" alt="Flight Cockpit menu with Fly, Map, Route, Display, Logbook, Settings and Advanced sections" loading="lazy"></a>
+          <figcaption><b>Flight menu.</b> Open the main flight, map, route, display, logbook and setup areas.</figcaption>
+        </figure>
+        <figure>
+          <a href="flight-cockpit-display-settings.png" target="_blank" rel="noopener"><img src="flight-cockpit-display-settings.png" alt="Flight Cockpit layout settings listing instrument fields that can be enabled and reordered" loading="lazy"></a>
+          <figcaption><b>Cockpit layout.</b> Choose which instrument fields appear and reorder them for the pilot's preferred display.</figcaption>
+        </figure>
+        <figure>
+          <a href="flight-cockpit-advanced-demos.png" target="_blank" rel="noopener"><img src="flight-cockpit-advanced-demos.png" alt="Flight Cockpit advanced menu listing demo and simulation screens for airspace, thermal tools and wind" loading="lazy"></a>
+          <figcaption><b>Advanced demos.</b> The menu explicitly labels these tools as demos and simulations, not validated flight guidance.</figcaption>
+        </figure>
+        <figure>
+          <a href="cockpit-thermal-simulation.jpg" target="_blank" rel="noopener"><img src="cockpit-thermal-simulation.jpg" alt="Simulated Flight Cockpit thermal-assistant walkthrough, marked as having no GPS and not being live" loading="lazy"></a>
+          <figcaption><b>Thermal assistant demo.</b> This walkthrough is simulated: no GPS, not live, and not evidence of an actual thermal.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
