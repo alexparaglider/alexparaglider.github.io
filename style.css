@@ -61,7 +61,6 @@ main{max-width:1150px;margin:0 auto;padding:0 22px}
 .app-index-head>p{margin:0;color:var(--muted);font-size:.92rem}
 .app-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .app-index-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:rgba(11,20,32,.72);color:var(--text);text-decoration:none;transition:border-color .18s ease,transform .18s ease,background-color .18s ease}
-.app-index-grid .app-index-card{margin:0;font-weight:400}
 .app-index-card:hover,.app-index-card:focus-visible{border-color:var(--green);background:#14251f;transform:translateY(-2px)}
 .app-index-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .app-index-visual{height:150px;overflow:hidden;border-bottom:1px solid var(--line);background:#0b1420}
@@ -139,11 +138,6 @@ footer .small{font-size:.8rem}
 @media (max-width:440px){
   .app-index-head{align-items:start;flex-direction:column;gap:4px}
   .app-index-grid{grid-template-columns:1fr}
-}
-@media (max-width:680px){
-  .home-page .top{display:block;padding:14px 18px}
-  .home-page .top nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
-  .home-page .top nav a{margin:0;font-size:.84rem;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){
   .app-index-card{transition:none}
@@ -241,6 +235,24 @@ body.cockpit h1{color:#fff}
 .split2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:800px){.trimband,.split2{grid-template-columns:1fr}}
 
+/* Supplemental image stories keep product screenshots in their own context. */
+.story-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 8px}
+.story-gallery figure,.story-figure{min-width:0;padding:10px;border:1px solid var(--line);border-radius:13px;background:rgba(7,14,21,.55)}
+.story-gallery img,.story-figure img{width:100%;height:auto;max-height:680px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#0b1420}
+.story-gallery figcaption,.story-figure figcaption{margin:8px 2px 1px;color:var(--muted);font-size:.84rem;line-height:1.5}
+.story-gallery a:focus-visible,.story-figure a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:9px}
+.image-story{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.image-story h2{margin-top:0}
+.site-weather-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:20px;align-items:start;margin:22px 0}
+.site-weather-preview h3{margin:0 0 7px;color:var(--green)}
+.site-weather-preview .story-figure{margin:0}
+@media(max-width:680px){
+  .story-gallery{grid-template-columns:1fr;gap:12px}
+  .story-gallery img,.story-figure img{max-height:none}
+  .site-weather-preview{grid-template-columns:1fr}
+  .site-weather-preview .story-figure{max-width:420px}
+}
+
 /* Pilot Cognitive Deck: flow science diagrams */
 .flow-kicker{margin:0 0 6px;color:var(--green);font-size:.75rem;font-weight:700;letter-spacing:.12em}
 .flow-illustration,.flow-chart{margin:18px 0 8px}
@@ -284,43 +296,3 @@ body.cockpit h1{color:#fff}
 @keyframes chart-pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.8);opacity:0}}
 @media (max-width:760px){.flow-conditions{grid-template-columns:1fr}.flow-svg-label{font-size:10px}.chart-zone,.chart-flow-label,.chart-axis-label{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.flow-lift,.flow-wind,.flow-route-point,.flow-signal,.chart-pulse{animation:none}}
-
-/* Image stories: evidence is shown at its natural proportions, not cropped into tiles. */
-.story-figure,.story-gallery figure{min-width:0;margin:0}
-.story-figure{margin:18px 0 8px}
-.story-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 8px}
-.story-gallery figure,.story-figure{
-  padding:10px;border:1px solid var(--line);border-radius:13px;
-  background:rgba(7,14,21,.55)
-}
-.story-gallery img,.story-figure img{
-  width:100%;height:auto;max-height:680px;object-fit:contain;
-  border:1px solid var(--line);border-radius:8px;background:#0b1420
-}
-.story-gallery figcaption,.story-figure figcaption{
-  margin:8px 2px 1px;color:var(--muted);font-size:.84rem;line-height:1.5
-}
-.story-gallery figcaption b,.story-figure figcaption b{color:var(--text)}
-.story-gallery a:focus-visible,.story-figure a:focus-visible{
-  outline:2px solid var(--gold);outline-offset:3px;border-radius:9px
-}
-.story-heading{max-width:760px;margin:28px 0 12px}
-.story-heading h3{margin:0 0 8px;font-size:clamp(1.25rem,2.4vw,1.8rem)}
-.story-heading>p:last-child{color:#c6d2de}
-.flight-review-story{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-.flight-review-story .story-heading{margin:0 0 14px}
-.site-weather-story{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
-.site-weather-story .kicker{margin-bottom:5px}
-.image-story>p{max-width:68em}
-.page-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
-.page-links a{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:999px;color:var(--text);font-size:.88rem;text-decoration:none}
-.page-links a:hover,.page-links a:focus-visible{border-color:var(--green);color:var(--green)}
-@media(max-width:680px){
-  .story-gallery{grid-template-columns:1fr;gap:12px}
-  .story-gallery img,.story-figure img{max-height:none}
-  .story-gallery figure,.story-figure{padding:8px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}

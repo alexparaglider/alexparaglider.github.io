@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XC Flight Review and Replay · hiddengain</title>
-<meta name="description" content="Replay paragliding XC flights, inspect climbs and glides, and compare modeled alternatives with the recorded track.">
-<meta property="og:title" content="Flight review · hiddengain">
-<meta property="og:description" content="Replay, inspect and reflect on a cross-country flight after landing.">
+<title>XC Planner Flight Review · hiddengain</title>
+<meta name="description" content="A closer look at the XC Planner web app's post-flight replay, segment analysis and modeled alternatives.">
+<meta property="og:title" content="XC Planner Flight Review · hiddengain">
+<meta property="og:description" content="Review an XC flight after landing, with recorded performance distinct from model estimates.">
 <meta property="og:image" content="planner-3d-flight-replay.jpg">
 <meta name="theme-color" content="#0b1420">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -25,72 +25,68 @@
 </header>
 
 <main class="rn">
-  <span class="tag live">XC Planner · flight study</span>
-  <h1>Replay, inspect, reflect</h1>
-  <p class="lede">A post-flight view of what happened: replay the track over terrain, inspect one climb or glide at a time, and compare possible alternatives without turning them into instructions.</p>
+  <span class="tag live">XC Planner · web app</span>
+  <h1>Flight review after landing</h1>
+  <p class="lede">This is the XC Planner’s flight-study and replay area. It is separate from the Flight Cockpit iPhone app. Follow a recorded flight, inspect climbs and glides, and use modeled alternatives as questions for reflection—not in-flight instructions.</p>
 
   <section class="rel">
-    <h2>Start with the recorded flight</h2>
-    <p>Choose a flight to study, then follow it with the track, altitude and day-specific weather in view. Files and links remain private to the pilot; shared club flights follow the club’s sharing settings.</p>
+    <h2>Choose a flight, then replay it</h2>
+    <p>Move from selecting a flight to studying it over terrain with the track, altitude and weather context together.</p>
     <div class="story-gallery">
       <figure>
-        <a href="planner-rewind-flight-selection.jpg" target="_blank" rel="noopener"><img src="planner-rewind-flight-selection.jpg" alt="XC Rewind before flights are selected, with controls to choose club flights, files or a link for private study" loading="lazy"></a>
-        <figcaption>1 · Choose a club flight, private file or IGC link to study.</figcaption>
+        <a href="planner-rewind-flight-selection.jpg" target="_blank" rel="noopener"><img src="planner-rewind-flight-selection.jpg" alt="XC Planner web flight-review screen before flights are selected, with controls for club flights, files or a link" loading="lazy"></a>
+        <figcaption>1 · Choose club flights, a private file or an IGC link to study.</figcaption>
       </figure>
       <figure>
-        <a href="planner-rewind-loaded-flight.jpg" target="_blank" rel="noopener"><img src="planner-rewind-loaded-flight.jpg" alt="XC Rewind with a selected flight loaded in 3D, segment markers, altitude profile and weather context" loading="lazy"></a>
-        <figcaption>2 · Study the selected flight alongside its track and day-specific weather context.</figcaption>
+        <a href="planner-rewind-loaded-flight.jpg" target="_blank" rel="noopener"><img src="planner-rewind-loaded-flight.jpg" alt="XC Planner web flight-review screen with a selected flight loaded in 3D, segment markers and weather context" loading="lazy"></a>
+        <figcaption>2 · Study a loaded flight with its track and day-specific weather context.</figcaption>
       </figure>
       <figure>
-        <a href="planner-3d-flight-replay.jpg" target="_blank" rel="noopener"><img src="planner-3d-flight-replay.jpg" alt="Three-dimensional XC flight replay over satellite terrain, with the track and climbs traced through the landscape" loading="lazy"></a>
-        <figcaption>Replay the track over terrain and connect climbs with their ground triggers.</figcaption>
+        <a href="planner-3d-flight-replay.jpg" target="_blank" rel="noopener"><img src="planner-3d-flight-replay.jpg" alt="XC Planner 3D flight replay over satellite terrain, with the track and climbs traced through the landscape" loading="lazy"></a>
+        <figcaption>Replay the recorded flight over terrain and connect climbs with their ground triggers.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="rel">
-    <h2>Zoom in on the decisions</h2>
-    <p>Move from the whole flight to individual segments. Track-derived speed, glide, sink, height and distance are shown separately from archived weather and model estimates.</p>
+    <h2>Inspect one segment at a time</h2>
+    <p>Use track-derived values to examine each glide or climb. Weather and model context stays distinct from what the recorded track measures.</p>
     <div class="story-gallery">
       <figure>
-        <a href="planner-segment-analysis.jpg" target="_blank" rel="noopener"><img src="planner-segment-analysis.jpg" alt="XC Rewind segment table separating track-derived speed, glide, sink, height and distance from archived model weather context" loading="lazy"></a>
-        <figcaption>Segment analysis keeps recorded performance distinct from weather context.</figcaption>
+        <a href="planner-segment-analysis.jpg" target="_blank" rel="noopener"><img src="planner-segment-analysis.jpg" alt="XC Planner segment analysis with track-derived speed, glide, sink, height and distance alongside archived weather context" loading="lazy"></a>
+        <figcaption>Segment analysis separates recorded performance from archived model context.</figcaption>
       </figure>
       <figure>
-        <a href="analytics-stats.jpg" target="_blank" rel="noopener"><img src="analytics-stats.jpg" alt="Two flights compared side by side: airtime, heights, climb and glide ratio" loading="lazy"></a>
-        <figcaption>Compare flights and their recorded climb and glide performance.</figcaption>
+        <a href="planner-what-if-comparison.jpg" target="_blank" rel="noopener"><img src="planner-what-if-comparison.jpg" alt="XC Planner modeled comparison of glide precision, speed-bar performance and climb patience against a recorded flight" loading="lazy"></a>
+        <figcaption>Modeled alternatives show trade-offs, not prescriptions or guaranteed improvements.</figcaption>
       </figure>
+    </div>
+    <p class="analytics-review">A pilot might look for patterns such as leaving climbs early, not fully using a strong climb, or choosing a glide speed that did not fit the day. Comparing more efficient circling, leaving sooner or faster transitions can raise questions; it cannot decide what the pilot should have done.</p>
+  </section>
+
+  <section class="rel">
+    <h2>How the planner presents its models</h2>
+    <p>The following illustrations explain the kinds of models used around forecasting, lift spots and route planning. They are not validation results.</p>
+    <div class="story-gallery">
       <figure>
-        <a href="analytics-thermals.jpg" target="_blank" rel="noopener"><img src="analytics-thermals.jpg" alt="List of thermals with climb rate and tags such as left early or abandoned" loading="lazy"></a>
-        <figcaption>Review each thermal, including climbs marked as left early or abandoned.</figcaption>
-      </figure>
-      <figure>
-        <a href="planner-what-if-comparison.jpg" target="_blank" rel="noopener"><img src="planner-what-if-comparison.jpg" alt="Modeled what-if comparison of glide precision, speed-bar performance and climb patience against a recorded flight" loading="lazy"></a>
-        <figcaption>Modeled alternatives surface trade-offs; they are not prescriptions or guaranteed improvements.</figcaption>
-      </figure>
-      <figure class="story-figure">
         <a href="planner-model-explainer-schematic.jpg" target="_blank" rel="noopener"><img src="planner-model-explainer-schematic.jpg" alt="Schematic explanation of analogue forecasting, partial pooling, terrain thermal triggers and route odds; illustrations are not real data" loading="lazy"></a>
-        <figcaption>These mathematical illustrations are schematic, not real data, and do not demonstrate proven accuracy.</figcaption>
+        <figcaption>Mathematical illustrations are schematic, not real data, and do not demonstrate proven accuracy.</figcaption>
+      </figure>
+      <figure>
+        <a href="planner-overview-illustration.jpg" target="_blank" rel="noopener"><img src="planner-overview-illustration.jpg" alt="Illustrated XC Planner overview combining historical analogues, lift spots, terrain triggers and route alternatives" loading="lazy"></a>
+        <figcaption>The “78% route success” figure is illustrative only, not a measured result.</figcaption>
       </figure>
     </div>
-    <p class="analytics-review">The review can help a pilot notice recurring patterns: leaving climbs early, not using a strong climb, or choosing a glide speed that did not fit the day. Comparisons—such as centring more efficiently, leaving sooner or transitioning faster—are prompts for reflection, not tactical advice.</p>
   </section>
 
-  <section class="rel">
-    <h2>A study aid, not a live coach</h2>
-    <video controls preload="none" playsinline poster="hero-poster.jpg">
-      <source src="planner-video.mp4" type="video/mp4">
-    </video>
-    <p class="note">From low airtime pilot to XC hero (84 seconds). Music: “Legacy” by Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.</p>
-    <p>Review happens after landing. Model estimates are not measurements, and the tool cannot know what a pilot saw, felt or intended. Use the record to ask better questions about the flight.</p>
-    <a class="btn" href="planner.html">Back to XC Planner →</a>
-    <a class="btn ghost" href="flight-log.html">View the Flight Log →</a>
-  </section>
+  <p class="disclaim">This is post-flight study in the XC Planner web app. It is not live cockpit advice. Measurements, archived forecasts and model estimates are different kinds of evidence; review them accordingly.</p>
+  <a class="btn" href="index.html#planner">Back to the XC Planner section →</a>
+  <a class="btn ghost" href="index.html#flight-log">View the Flight Log section →</a>
 </main>
 
 <footer>
   <p>© 2026 hiddengain</p>
-  <p class="small"><a href="index.html">Back to all projects</a></p>
+  <p class="small"><a href="index.html">Back to hiddengain</a></p>
 </footer>
 </body>
 </html>
