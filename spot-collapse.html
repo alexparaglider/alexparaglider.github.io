@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the collapse: read a real vario trace · hiddengain</title>
+<meta name="description" content="Six rounds on a real paragliding flight's vario and g-meter trace. Find the collapse, or say there wasn't one. A private quiz in your browser.">
+<meta property="og:title" content="Spot the collapse · hiddengain">
+<meta property="og:description" content="Can you find the collapse in a real vario trace? Six rounds, private, in your browser.">
+<meta property="og:image" content="check-flight-card.jpg">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:inline-block}
+  .dots i.ok{background:#58c4a0}.dots i.no{background:#f85149}.dots i.now{outline:2px solid var(--gold)}
+  canvas{width:100%;height:300px;display:block;border:1px solid var(--line);border-radius:10px;background:#0b1420;cursor:crosshair;touch-action:manipulation}
+  .acts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .acts button{cursor:pointer;font:inherit;border:0}
+  .choice{display:grid;gap:8px;margin:10px 0}
+  .choice button{text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(7,14,21,.55);color:var(--text);font:inherit;cursor:pointer}
+  .choice button:hover{border-color:var(--muted)}
+  .choice button.right{border-color:#58c4a0;background:#173a2f}.choice button.wrong{border-color:#f85149;background:#3a1717}
+  .reveal{padding:12px 14px;border-radius:11px;border:1px solid var(--line);margin:12px 0}
+  .reveal.ok{border-color:#58c4a066;background:#173a2f55}.reveal.no{border-color:#f8514966;background:#3a171755}
+  .reveal[hidden]{display:none}
+  .key{font-size:.85rem;color:var(--muted)}
+  .key b{font-weight:600}
+  .final{font-size:1.15rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 Q32 6 56 30" fill="none" stroke="#f6c945" stroke-width="7" stroke-linecap="round"/><path d="M32 58 V36 M24 44 L32 36 L40 44" fill="none" stroke="#58c4a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    hiddengain
+  </a>
+  <nav>
+    <a href="index.html#projects">Projects</a>
+    <a href="check-flight.html">Check a flight</a>
+    <a href="demo-collapse.html">Demos</a>
+    <a href="blog.html">Blog</a>
+    <a href="releases.html">Release notes</a>
+  </nav>
+</header>
+
+<main class="rn">
+  <span class="tag live">Quiz · no login</span>
+  <h1>Spot the collapse</h1>
+  <p class="lede">Six rounds on one real flight at Millington: a gusty August day, a vario that logged its own climb rate and a g-meter. Each round shows a minute of the trace. Tap where you think the wing collapsed, or say there wasn't one. Nothing is saved or sent anywhere.</p>
+
+  <section class="rel" id="game">
+    <div class="qhead"><h2 id="rt">Loading…</h2><div class="dots" id="dots"></div></div>
+    <p id="rq"></p>
+    <canvas id="cv" aria-label="One minute of the flight: vario, g-meter and turn rate"></canvas>
+    <p class="key"><b style="color:#7aa8ff">Vario</b> (m/s, the middle line is 0) · <b style="color:#ffd166">g-meter</b> (1 g = steady flight) · <b style="color:#c49bff">turn rate</b> (°/s, up = right, down = left). Time along the bottom in seconds.</p>
+    <div class="acts" id="acts"></div>
+    <div class="choice" id="choice"></div>
+    <div class="reveal" id="rv" hidden></div>
+    <div class="acts"><button class="btn" id="next" hidden>Next round →</button></div>
+  </section>
+
+  <section class="rel">
+    <h2>What to look for</h2>
+    <ul>
+      <li><b>The vario drops suddenly</b>: a climb, or level flight, turning into sink within a second or two.</li>
+      <li><b>A jolt on the g-meter</b>: a spike as the wing snaps or reloads, then a dip below 1 g as you unload.</li>
+      <li><b>A turn you weren't making</b>: a collapsed side drags, and the wing swings towards it.</li>
+      <li><b>Not every bump is a collapse.</b> Flying into a thermal gives a jolt and a turn too, but the vario goes <i>up</i>, not down. One sign on its own is rarely enough.</li>
+    </ul>
+    <p>When you're done, try it on your own flights: <a href="check-flight.html">Check your own flight</a> runs the same detection on any IGC file, in your browser.</p>
+  </section>
+
+  <p class="disclaim">A learning game built from one real flight, used with the pilot's agreement and with all personal details removed. The "answers" are what the detection found and the pilot reported; real traces are messy, and reasonable people can read a second or two either way. Not flying instruction.</p>
+</main>
+
+<footer>
+  <p>© 2026 hiddengain</p>
+  <p class="small"><a href="index.html">Back to hiddengain</a></p>
+</footer>
+
+<script type="module">
+import { igcFixes, detectCollapses } from './collapse-detect.js';
+const $ = id => document.getElementById(id);
+const T = (h, m, s) => h * 3600 + m * 60 + s;
+// Each round: a minute of the flight (UTC), and what's in it.
+const ROUNDS = [
+  { from: T(12, 53, 19), kind: 'none', title: 'A minute along the ridge', q: 'Was there a collapse in this minute? Tap where, or say there wasn\'t one.',
+    why: 'Nothing here. The vario swings between climb and sink in the bumpy air, but never drops away suddenly; the g-meter stays between about 0.75 and 1.25 g, and the turns are ones the pilot chose. Rough air looks like this. A collapse is several of those signs at once, in the same second.' },
+  { from: T(12, 55, 35), at: T(12, 56, 1), kind: 'tap', title: 'Climbing about 150 m above take-off', q: 'Somewhere in this minute the wing collapsed. Tap where.',
+    why: 'At 12:56:01 UTC: the vario fell 1.7 m/s into sink, the g-meter jolted to about 1.4 g, and the wing swung right at 33°/s with no turn before it. Three signs at once: a likely collapse on the right.' },
+  { from: T(12, 54, 19), kind: 'none', title: 'Turning in lift', q: 'Collapse, or not?',
+    why: 'No collapse. There are turns here, but they build and ease smoothly as the pilot works the lift, and the vario climbs through them. A collapse turn comes out of nowhere and comes with sink.' },
+  { from: T(12, 57, 25), at: T(12, 57, 52), kind: 'tap', title: 'Almost 190 m above take-off, coming out of a thermal', q: 'The big one. Tap where the wing collapsed.',
+    why: 'At 12:57:52 UTC: the vario fell to −2.6 m/s, the g-meter spiked to 1.9 g then dropped under 1 g, and the wing turned left at 48°/s. This is the big asymmetric collapse the pilot remembered, at the edge of a thermal over the plateau behind the edge.' },
+  { from: T(12, 57, 25), at: T(12, 57, 55), kind: 'choice', title: 'Three seconds later', q: 'Straight after that collapse, what does the trace show the wing doing?',
+    options: [['para', 'It stopped flying forward: a parachutal stall'], ['surge', 'It surged far in front of the pilot'], ['spin', 'It went into a spin'], ['fine', 'Nothing: it reopened and flew on normally']], answer: 'para',
+    why: 'From 12:57:55 the airspeed (worked out from the track and the wind) stayed at about 27 km/h for 4 seconds, against a normal 37, while sinking and hardly turning. The wing was open but mushing: a likely parachutal stall. The right reaction is hands up and the bar, not more brake.' },
+  { from: T(12, 50, 55), at: T(12, 51, 14), kind: 'tap', tricky: true, title: 'Just after take-off, into the first thermal', q: 'A tricky one. Tap anything that looks like a collapse, or say there wasn\'t one.',
+    why: 'At 12:51:14 there\'s a 1.6 g jolt and a sharp right turn, but the vario doesn\'t drop. The detection calls it only "possible": it may be a small collapse, or simply the jolt of flying into the thermal. Both answers count here. Reading traces is about weighing signs, not just spotting bumps.' }
+];
+let fx, ev, k = 0, score = 0, results = [], done = false, pick = null;
+const hms = t => `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+
+function turnRates() { const n = fx.length, hd = fx.map((p, i) => { const a = fx[Math.max(0, i - 1)], b = fx[Math.min(n - 1, i + 1)]; return Math.atan2((b.lon - a.lon) * Math.cos(p.lat * Math.PI / 180), b.lat - a.lat) * 180 / Math.PI; });
+  return hd.map((h, i) => { if (i === 0) return 0; let d = h - hd[i - 1]; d = ((d + 540) % 360) - 180; const dt = Math.max(1, fx[i].t - fx[i - 1].t); return d / dt; }); }
+let TR;
+function fit(cv) { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } return [cv.getContext('2d'), W, H, dpr]; }
+let GM = null;
+function draw() {
+  const R = ROUNDS[k], [g, W, H, dpr] = fit($('cv')), a = R.from, b = R.from + 60, L = 40 * dpr, Rr = W - 10 * dpr, tx = t => L + (t - a) / 60 * (Rr - L);
+  const idx = fx.map((p, i) => i).filter(i => fx[i].t >= a && fx[i].t <= b);
+  g.clearRect(0, 0, W, H); g.font = `${11 * dpr}px system-ui, sans-serif`;
+  const band = (top, h, label, vals, lo, hi, col, mid) => { const y = v => top + (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * h;
+    g.strokeStyle = 'rgba(223,232,245,.12)'; g.lineWidth = dpr; g.beginPath(); g.moveTo(L, y(mid)); g.lineTo(Rr, y(mid)); g.stroke();
+    g.strokeStyle = col; g.lineWidth = 2 * dpr; g.beginPath(); idx.forEach((i, j) => { const v = vals(i); if (v == null) return; j ? g.lineTo(tx(fx[i].t), y(v)) : g.moveTo(tx(fx[i].t), y(v)); }); g.stroke();
+    g.fillStyle = col; g.textAlign = 'right'; g.fillText(label, L - 5 * dpr, top + 10 * dpr); };
+  const h3 = (H - 26 * dpr) / 3;
+  band(4 * dpr, h3 - 6 * dpr, 'vario', i => fx[i].var, -4, 4, '#7aa8ff', 0);
+  band(4 * dpr + h3, h3 - 6 * dpr, 'g', i => fx[i].acz, 0.4, 2.0, '#ffd166', 1);
+  band(4 * dpr + 2 * h3, h3 - 6 * dpr, 'turn', i => TR[i], -60, 60, '#c49bff', 0);
+  g.fillStyle = '#9fb0bf'; g.textAlign = 'center'; for (let s = 0; s <= 60; s += 10) g.fillText(`${s}s`, tx(a + s), H - 6 * dpr);
+  if (pick != null) { g.strokeStyle = '#fff'; g.setLineDash([5 * dpr, 4 * dpr]); g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(tx(pick), 2); g.lineTo(tx(pick), H - 20 * dpr); g.stroke(); g.setLineDash([]); }
+  if (done && R.at) { g.strokeStyle = R.kind === 'choice' ? '#ffd166' : '#ff7ac8'; g.lineWidth = 3 * dpr; g.beginPath(); g.moveTo(tx(R.at), 2); g.lineTo(tx(R.at), H - 20 * dpr); g.stroke(); }
+  if (done) for (const e of ev) if (e.t >= a && e.t <= b && e.t !== R.at) { g.strokeStyle = e.kind === 'parachutal' ? 'rgba(255,209,102,.6)' : 'rgba(255,122,200,.5)'; g.setLineDash([3 * dpr, 3 * dpr]); g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(tx(e.t), 2); g.lineTo(tx(e.t), H - 20 * dpr); g.stroke(); g.setLineDash([]); }
+  GM = { a, L, Rr, dpr };
+}
+function dots() { $('dots').innerHTML = ROUNDS.map((_, i) => `<i class="${results[i] === true ? 'ok' : results[i] === false ? 'no' : ''}${i === k && !finished ? ' now' : ''}"></i>`).join(''); }
+let finished = false;
+function round() {
+  const R = ROUNDS[k]; done = false; pick = null;
+  $('rt').textContent = `Round ${k + 1} of ${ROUNDS.length}: ${R.title}`; $('rq').textContent = R.q;
+  $('rv').hidden = true; $('next').hidden = true; $('choice').innerHTML = '';
+  $('acts').innerHTML = R.kind === 'choice' ? '' : `<button class="btn ghost" id="none">No collapse in this minute</button>`;
+  if (R.kind === 'choice') $('choice').innerHTML = R.options.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join('');
+  $('choice').querySelectorAll('button').forEach(b => b.onclick = () => answer({ choice: b.dataset.v }));
+  $('none')?.addEventListener('click', () => answer({ none: true }));
+  dots(); draw();
+}
+function answer(a) {
+  if (done) return; const R = ROUNDS[k]; let ok;
+  if (R.kind === 'choice') { ok = a.choice === R.answer; $('choice').querySelectorAll('button').forEach(b => { b.classList.toggle('right', b.dataset.v === R.answer); b.classList.toggle('wrong', b.dataset.v === a.choice && !ok); b.disabled = true; }); }
+  else if (R.kind === 'none') ok = !!a.none;
+  else ok = R.tricky ? (a.none || Math.abs(a.t - R.at) <= 4) : (!a.none && Math.abs(a.t - R.at) <= 4);
+  done = true; results[k] = ok; if (ok) score++;
+  const off = a.t != null && R.at ? Math.round(a.t - R.at) : null;
+  $('rv').className = `reveal ${ok ? 'ok' : 'no'}`; $('rv').hidden = false;
+  $('rv').innerHTML = `<b>${ok ? (R.kind === 'tap' && off != null && Math.abs(off) <= 1 ? 'Spot on.' : 'Right.') : 'Not this time.'}</b> ${off != null && R.kind === 'tap' ? (off === 0 ? 'You tapped right on it. ' : `You tapped ${Math.abs(off)} s ${off < 0 ? 'early' : 'late'}. `) : ''}${R.why}`;
+  $('acts').innerHTML = ''; $('next').hidden = false; $('next').textContent = k + 1 < ROUNDS.length ? 'Next round →' : 'See your score →';
+  dots(); draw();
+}
+$('next').onclick = () => { if (k + 1 < ROUNDS.length) { k++; round(); } else end(); };
+function end() {
+  finished = true; dots(); $('cv').style.display = 'none'; $('acts').innerHTML = ''; $('choice').innerHTML = ''; $('next').hidden = true;
+  $('rt').textContent = `You scored ${score} out of ${ROUNDS.length}`;
+  $('rq').innerHTML = '';
+  $('rv').className = 'reveal ok'; $('rv').hidden = false;
+  $('rv').innerHTML = `<p class="final">${score >= 5 ? 'You read a trace like a pro.' : score >= 3 ? 'Good eye. The tricky ones catch everyone.' : 'Traces take practice, and now you know what to look for.'}</p><p>The lesson in this flight: the collapses came at the edges of thermals, and the stall came straight after the big one. On a gusty thermic day, that's the moment to be hands up with the wing flying.</p><div class="acts"><a class="btn" href="check-flight.html">Check your own flight →</a><button class="btn ghost" id="again">Play again</button></div>`;
+  $('again').onclick = () => { k = 0; score = 0; results = []; finished = false; $('cv').style.display = ''; round(); };
+}
+$('cv').addEventListener('click', e => { if (done || !GM || ROUNDS[k].kind === 'choice') return; const r = $('cv').getBoundingClientRect(), x = (e.clientX - r.left) * GM.dpr, t = GM.a + (x - GM.L) / (GM.Rr - GM.L) * 60; if (t < GM.a || t > GM.a + 60) return; pick = t; answer({ t }); });
+addEventListener('resize', () => !finished && draw());
+fetch('example-millington.igc').then(r => r.text()).then(text => { fx = igcFixes(text); ev = detectCollapses(fx, {}).events; TR = turnRates(); round(); })
+  .catch(() => { $('rt').textContent = "Couldn't load the flight. Try reloading the page."; });
+</script>
+</body>
+</html>

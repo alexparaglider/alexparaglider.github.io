@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call the day: test your site and window picks · hiddengain</title>
+<meta name="description" content="Before the day, call a site and a flying window. Afterwards, see how your call compares with the weather that actually came. Private, in your browser.">
+<meta property="og:title" content="Call the day · hiddengain">
+<meta property="og:description" content="Call a site and a window before the day, then see how you did. A private game for reading the forecast.">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  form.call{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;margin:12px 0}
+  form.call label{display:grid;gap:5px;font-size:.85rem;color:var(--muted)}
+  form.call select,form.call input{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b1420;color:var(--text)}
+  form.call button{font:inherit;border:0;cursor:pointer}
+  details.lim{margin:6px 0 0}details.lim summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+  .lims{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+  .lims label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+  .lims input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#0b1420;color:var(--text)}
+  .rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+  .tile{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:rgba(7,14,21,.55)}
+  .tile b{display:block;font-size:1.3rem}.tile span{color:var(--muted);font-size:.82rem}
+  .cl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:rgba(7,14,21,.55)}
+  .cl.good{border-color:#58c4a066}.cl.bad{border-color:#f8514966}.cl.part{border-color:#ffd16666}
+  .cl h3{margin:0 0 4px;font-size:1rem}
+  .hrs{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0}
+  .hrs span{display:inline-grid;place-items:center;width:34px;height:30px;border-radius:6px;font-size:.72rem;background:#1d2633;color:#9fb0bf;border:2px solid transparent}
+  .hrs span.ok{background:#173a2f;color:#7ee2b8}.hrs span.no{background:#3a1717;color:#ff9b93}
+  .hrs span.mine{border-color:var(--gold)}
+  .small{font-size:.85rem}.mut{color:var(--muted)}
+  .rowb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .rowb button{font:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:5px 10px}
+  .warn{color:#ffd166}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 Q32 6 56 30" fill="none" stroke="#f6c945" stroke-width="7" stroke-linecap="round"/><path d="M32 58 V36 M24 44 L32 36 L40 44" fill="none" stroke="#58c4a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    hiddengain
+  </a>
+  <nav>
+    <a href="index.html#projects">Projects</a>
+    <a href="check-flight.html">Check a flight</a>
+    <a href="demo-collapse.html">Demos</a>
+    <a href="blog.html">Blog</a>
+    <a href="releases.html">Release notes</a>
+  </nav>
+</header>
+
+<main class="rn">
+  <span class="tag live">Game · no login</span>
+  <h1>Call the day</h1>
+  <p class="lede">Before the day, make your call: which site, and when it'll be flyable. Use whatever you like to decide: the forecast, the sky, your gut. After the day, come back and see how your call compares with the weather that actually came, hour by hour, and whether another club site would have been better.</p>
+  <p class="small mut">🔒 Your calls are kept in this browser only. Nobody else can see them, and there's no league table.</p>
+
+  <section class="rel">
+    <h2>Make a call</h2>
+    <form class="call" id="f">
+      <label>Day<input type="date" id="day" required></label>
+      <label>Site<select id="site"></select></label>
+      <label>Flyable from<select id="h0"></select></label>
+      <label>until<select id="h1"></select></label>
+      <button class="btn" type="submit">Make my call</button>
+    </form>
+    <details class="lim"><summary>Your wing's limits (used to judge every call)</summary>
+      <div class="lims">
+        <label>Lightest wind to soar (mph)<input type="number" id="lmin" min="0" max="40" value="11"></label>
+        <label>Strongest wind (mph)<input type="number" id="lmax" min="5" max="50" value="22"></label>
+        <label>Strongest gust (mph)<input type="number" id="lgust" min="5" max="60" value="27"></label>
+      </div>
+      <p class="small mut">A site's hour counts as flyable when the wind is from its directions (from the club's site guide), between your lightest and strongest wind, gusts under your limit, and dry. These are simple rules on a weather model, not a judgement about whether anyone should fly.</p>
+    </details>
+    <p class="small" id="fmsg"></p>
+  </section>
+
+  <section class="rel">
+    <h2>Your record</h2>
+    <div class="rec" id="rec"></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="rel">
+    <h2>How it's judged</h2>
+    <ul>
+      <li>After the day, it fetches the weather model's hourly figures for that day at every club site: wind, direction, gusts and rain.</li>
+      <li>Each hour gets a <b>flyable</b> or <b>not</b> by the simple rules above.</li>
+      <li>Your call is <b>good</b> if most of the hours you called were flyable, <b>part right</b> if some were, and <b>off</b> if none were. It also shows the best window at your site and at the other club sites, so you can see whether there was a better choice.</li>
+      <li>Calls you make for a day that's already happened count as practice, not in your record.</li>
+    </ul>
+    <p class="small warn">Beach sites (Bridlington, Filey, Reighton, Primrose Valley, Cayton Bay, Mappleton) also need the tide in: this game doesn't check it, so look at the tide table too.</p>
+  </section>
+
+  <p class="disclaim">A game for learning to read the day, not a go/no-go. The "what came" figures are the weather model's own hourly analysis for the day, not measurements from the hill, and they miss local effects the club's pilots know about. Weather data: Open-Meteo (CC BY 4.0). Site directions from the club's site guide.</p>
+</main>
+
+<footer>
+  <p>© 2026 hiddengain</p>
+  <p class="small"><a href="index.html">Back to hiddengain</a></p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+// Sir George Cayley Sailwing Club sites, with the wind directions each works in (from the club's site guide).
+const SITES = [
+  { id: 'flamborough', name: 'Bridlington', lat: 54.0951, lon: -0.1752, from: 112, to: 160, beach: true },
+  { id: 'sgc-filey', name: 'Filey', lat: 54.2155, lon: -0.2725, from: 105, to: 157, beach: true },
+  { id: 'reighton', name: 'Reighton', lat: 54.159, lon: -0.245, from: 25, to: 62, beach: true },
+  { id: 'sgc-primrose', name: 'Primrose Valley', lat: 54.1922, lon: -0.2796, from: 65, to: 100, beach: true },
+  { id: 'sgc-cayton', name: 'Cayton Bay', lat: 54.2428, lon: -0.3634, from: 0, to: 33, beach: true },
+  { id: 'sgc-mappleton', name: 'Mappleton', lat: 53.879, lon: -0.134, from: 30, to: 72, beach: true },
+  { id: 'sgc-stoupe-brow', name: 'Stoupe Brow', lat: 54.411, lon: -0.507, from: 25, to: 65 },
+  { id: 'sgc-south-landing', name: 'South Landing (Flamborough)', lat: 54.104558, lon: -0.11629, from: 200, to: 230 },
+  { id: 'sgc-horcum', name: 'Hole of Horcum (south face)', lat: 54.3348, lon: -0.7004, from: 145, to: 215 },
+  { id: 'sgc-horcum-north', name: 'Hole of Horcum (north face)', lat: 54.3348, lon: -0.7004, from: 320, to: 40 },
+  { id: 'sgc-boonhill', name: 'Boonhill', lat: 54.3116, lon: -0.9817, from: 290, to: 340 },
+  { id: 'millington', name: 'Millington', lat: 53.9518, lon: -0.7266, from: 300, to: 325 }
+];
+const KEY = 'hg-calls-v1', LKEY = 'hg-calls-limits';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+const save = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch { $('fmsg').textContent = "This browser won't let the page keep your calls (private browsing?), so they'll be lost when you close it."; } };
+const lim = () => ({ min: +$('lmin').value || 0, max: +$('lmax').value || 99, gust: +$('lgust').value || 99 });
+try { const l = JSON.parse(localStorage.getItem(LKEY) || 'null'); if (l) { $('lmin').value = l.min; $('lmax').value = l.max; $('lgust').value = l.gust; } } catch {}
+['lmin', 'lmax', 'lgust'].forEach(id => $(id).onchange = () => { try { localStorage.setItem(LKEY, JSON.stringify(lim())); } catch {} cache.clear(); render(); });
+
+const ukToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+const ukHour = () => +new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', hour12: false });
+const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const nice = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+$('site').innerHTML = SITES.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+for (const [id, def] of [['h0', 12], ['h1', 15]]) $(id).innerHTML = Array.from({ length: 13 }, (_, i) => i + 8).map(h => `<option value="${h}"${h === def ? ' selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('');
+$('day').value = addDays(ukToday(), 1); $('day').min = addDays(ukToday(), -60); $('day').max = addDays(ukToday(), 10);
+
+$('f').onsubmit = e => {
+  e.preventDefault(); const day = $('day').value, h0 = +$('h0').value, h1 = +$('h1').value;
+  if (!day) return; if (h1 <= h0) { $('fmsg').textContent = 'The window needs to end after it starts.'; return; }
+  const practice = day < ukToday() || (day === ukToday() && ukHour() >= h0);
+  const c = load(); c.unshift({ id: Date.now(), day, site: $('site').value, h0, h1, made: new Date().toISOString(), practice }); save(c);
+  $('fmsg').textContent = practice ? 'Saved as practice: that window has already started, so it won\'t count in your record.' : `Saved. Come back after ${nice(day)} to see how you did.`;
+  render();
+};
+
+// --- the weather that came: the model's hourly figures for that day at every club site (one request for all sites)
+const cache = new Map();
+async function dayWx(day) {
+  if (cache.has(day)) return cache.get(day);
+  const q = new URLSearchParams({ latitude: SITES.map(s => s.lat).join(','), longitude: SITES.map(s => s.lon).join(','), hourly: 'wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation', wind_speed_unit: 'mph', timezone: 'Europe/London', start_date: day, end_date: day });
+  const recent = day >= addDays(ukToday(), -80);
+  const p = fetch(`${recent ? 'https://api.open-meteo.com/v1/forecast' : 'https://historical-forecast-api.open-meteo.com/v1/forecast'}?${q}`).then(r => { if (!r.ok) throw new Error(`weather service said ${r.status}`); return r.json(); })
+    .then(j => (Array.isArray(j) ? j : [j]).map(x => x.hourly));
+  cache.set(day, p); p.catch(() => cache.delete(day)); return p;
+}
+const inDir = (d, s) => s.from <= s.to ? d >= s.from && d <= s.to : d >= s.from || d <= s.to;
+function hoursOf(h, s, L) { // hours 08–20 → flyable?
+  const out = []; for (let i = 0; i < h.time.length; i++) { const hr = +h.time[i].slice(11, 13); if (hr < 8 || hr > 20) continue;
+    const w = h.wind_speed_10m[i], d = h.wind_direction_10m[i], g = h.wind_gusts_10m[i], r = h.precipitation[i];
+    const why = w == null ? 'no data' : !inDir(d, s) ? 'off direction' : w < L.min ? 'too light' : w > L.max ? 'too strong' : g > L.gust ? 'too gusty' : r >= 0.2 ? 'rain' : null;
+    out.push({ hr, ok: !why && w != null, why, w, d, g }); }
+  return out;
+}
+function bestWindow(hs) { let best = null, cur = null; for (const x of hs) { if (x.ok) { cur = cur ? { a: cur.a, b: x.hr + 1 } : { a: x.hr, b: x.hr + 1 }; if (!best || cur.b - cur.a > best.b - best.a) best = { ...cur }; } else cur = null; } return best; }
+const hh = h => `${String(h).padStart(2, '0')}:00`;
+const ready = c => c.day < ukToday() || (c.day === ukToday() && ukHour() > c.h1);
+
+async function judge(c) {
+  const all = await dayWx(c.day), L = lim(), si = SITES.findIndex(s => s.id === c.site), s = SITES[si];
+  const hs = hoursOf(all[si], s, L), called = hs.filter(x => x.hr >= c.h0 && x.hr < c.h1), okN = called.filter(x => x.ok).length;
+  const verdict = !called.length ? 'part' : okN / called.length >= 0.5 ? 'good' : okN ? 'part' : 'bad';
+  const others = SITES.map((o, i) => ({ o, b: bestWindow(hoursOf(all[i], o, L)) })).filter(x => x.b).sort((a, b) => (b.b.b - b.b.a) - (a.b.b - a.b.a));
+  return { s, hs, called, okN, verdict, mine: bestWindow(hs), others };
+}
+const mph = x => `${Math.round(x)}`;
+async function render() {
+  const calls = load(), real = calls.filter(c => !c.practice);
+  $('list').innerHTML = calls.length ? '' : '<p class="mut">No calls yet. Make your first one above: tomorrow, or next weekend.</p>';
+  let judged = 0, good = 0, part = 0, best = 0;
+  for (const c of calls) {
+    const el = document.createElement('div'); el.className = 'cl'; $('list').appendChild(el);
+    const s = SITES.find(x => x.id === c.site), head = `<h3>${nice(c.day)} · ${s ? s.name : c.site} · ${hh(c.h0)}–${hh(c.h1)}${c.practice ? ' <span class="small mut">(practice)</span>' : ''}</h3>`;
+    const del = `<div class="rowb"><button data-del="${c.id}">Remove this call</button></div>`;
+    if (!ready(c)) { el.innerHTML = `${head}<p class="small mut">Waiting for the day. Come back after ${hh(c.h1)} on ${nice(c.day)}.</p>${s?.beach ? '<p class="small warn">Beach site: remember to check the tide.</p>' : ''}${del}`; continue; }
+    el.innerHTML = `${head}<p class="small mut">Checking the weather that came…</p>`;
+    try {
+      const r = await judge(c); el.classList.add(r.verdict);
+      if (!c.practice) { judged++; if (r.verdict === 'good') good++; if (r.verdict === 'part') part++; if (r.mine && r.others[0] && r.mine.b - r.mine.a >= r.others[0].b.b - r.others[0].b.a) best++; }
+      const hrs = r.hs.map(x => `<span class="${x.ok ? 'ok' : 'no'}${x.hr >= c.h0 && x.hr < c.h1 ? ' mine' : ''}" title="${hh(x.hr)}: ${x.ok ? 'flyable' : x.why} · ${x.w != null ? `${mph(x.w)} mph from ${Math.round(x.d)}°, gusts ${mph(x.g)}` : ''}">${String(x.hr).padStart(2, '0')}</span>`).join('');
+      const top = r.others.slice(0, 3).map(x => `${x.o.name} ${hh(x.b.a)}–${hh(x.b.b)}`).join(' · ');
+      const reasons = [...new Set(r.called.filter(x => !x.ok).map(x => x.why))];
+      el.innerHTML = `${head}<p><b>${r.verdict === 'good' ? '✓ Good call' : r.verdict === 'part' ? '◐ Part right' : '✗ Off this time'}</b>: ${r.okN} of the ${r.called.length} hours you called were flyable${reasons.length ? ` (the others: ${reasons.join(', ')})` : ''}.</p>
+        <div class="hrs" aria-label="Hours 08 to 20: green flyable, red not; your window outlined">${hrs}</div>
+        <p class="small mut">${r.mine ? `Best window at ${r.s.name}: ${hh(r.mine.a)}–${hh(r.mine.b)}.` : `${r.s.name} had no flyable hour by these rules.`} ${top ? `Longest windows in the club that day: ${top}.` : 'No club site had a flyable hour by these rules.'}</p>
+        ${r.s.beach ? '<p class="small warn">Beach site: the tide isn\'t checked here.</p>' : ''}${del}`;
+    } catch (e) { el.innerHTML = `${head}<p class="small warn">Couldn't fetch the weather for that day (${e.message}). Try again later.</p>${del}`; }
+    el.querySelector('[data-del]').onclick = () => { save(load().filter(x => x.id !== c.id)); render(); };
+  }
+  const t = (b, s) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`;
+  $('rec').innerHTML = t(real.length, 'calls made') + t(judged, 'judged so far') + t(judged ? `${Math.round(good / judged * 100)}%` : '–', 'good calls') + t(judged ? part : '–', 'part right') + t(judged ? best : '–', 'times you picked the club\'s best site');
+}
+render();
+</script>
+</body>
+</html>

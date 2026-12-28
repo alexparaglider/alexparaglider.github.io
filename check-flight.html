@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your own flight: collapses and stalls from your IGC file · hiddengain</title>
+<meta name="description" content="Drop in a paragliding IGC file and see likely collapses, parachutal stalls and big sink, worked out in your browser. Your file never leaves your device.">
+<meta property="og:title" content="Check your own flight · hiddengain">
+<meta property="og:description" content="Likely collapses and parachutal stalls from your own IGC file, worked out in your browser. Nothing is uploaded.">
+<meta property="og:image" content="demo-collapse-poster.jpg">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  .drop{border:2px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center;background:rgba(7,14,21,.55);transition:border-color .15s,background .15s;margin:16px 0}
+  .drop.over{border-color:var(--gold);background:rgba(246,201,69,.06)}
+  .drop p{margin:6px 0}
+  .drop input{display:none}
+  .drop .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .drop button,.drop label.btn{cursor:pointer;border:0;font:inherit}
+  .priv{display:inline-flex;gap:8px;align-items:center;font-size:.9rem;color:var(--green)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+  .tile{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:rgba(7,14,21,.55)}
+  .tile b{display:block;font-size:1.25rem}.tile span{color:var(--muted);font-size:.82rem}
+  .verdict{padding:12px 14px;border-radius:11px;margin:12px 0;border:1px solid var(--line)}
+  .verdict.some{border-color:#ff8fcf55;background:#3d1a2e66}.verdict.none{border-color:#58c4a055;background:#173a2f66}
+  canvas{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:#0b1420}
+  #gr{height:240px;cursor:crosshair}#pl{height:380px}
+  .grid2{display:grid;grid-template-columns:1fr;gap:14px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}#pl{height:320px}#gr{height:200px}}
+  .hov{font-size:.85rem;color:var(--muted);min-height:1.3em;margin:6px 2px}
+  .evt{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92rem}
+  .evt th,.evt td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  .evt th{color:var(--muted);font-weight:600}
+  .evt td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .evt tr{cursor:pointer}.evt tr.sel td{background:rgba(246,201,69,.08)}
+  .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .pill.l{background:#3d1a2e;color:#ff8fcf}.pill.p{background:#2b2a16;color:#ffd166}.pill.q{background:#1d2633;color:#9fb0bf}
+  .err{color:#ff8a80}
+  #out[hidden]{display:none}
+  .small{font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 Q32 6 56 30" fill="none" stroke="#f6c945" stroke-width="7" stroke-linecap="round"/><path d="M32 58 V36 M24 44 L32 36 L40 44" fill="none" stroke="#58c4a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    hiddengain
+  </a>
+  <nav>
+    <a href="index.html#projects">Projects</a>
+    <a href="check-flight.html">Check a flight</a>
+    <a href="demo-collapse.html">Demos</a>
+    <a href="blog.html">Blog</a>
+    <a href="releases.html">Release notes</a>
+  </nav>
+</header>
+
+<main class="rn">
+  <span class="tag live">Try it · no login</span>
+  <h1>Check your own flight</h1>
+  <p class="lede">Drop in an IGC file from your vario or phone. In a few seconds you'll see your height and vario through the flight, and any likely collapses, parachutal stalls and hard sink the logger recorded: when, where, how high, and what the trace showed.</p>
+
+  <div class="drop" id="drop">
+    <p class="priv">🔒 Your file stays on this device. It's read in your browser and never uploaded or stored.</p>
+    <p><b>Drop an .igc file here</b></p>
+    <div class="row">
+      <label class="btn" for="file">Choose a file</label>
+      <button class="btn ghost" id="ex" type="button">Try an example flight</button>
+    </div>
+    <input type="file" id="file" accept=".igc,.IGC">
+    <p class="small" id="msg" style="color:var(--muted)">Works best with a vario that logs its own climb rate and a g-meter (for example an Oudie). Phone and GPS-only files still work, with fewer clues.</p>
+  </div>
+
+  <div id="out" hidden>
+    <section class="rel">
+      <h2 id="title">Your flight</h2>
+      <div class="tiles" id="tiles"></div>
+      <div class="verdict" id="verdict"></div>
+    </section>
+
+    <section class="rel">
+      <h2>Height and vario</h2>
+      <canvas id="gr" aria-label="Graph of height and vario through the flight, with markers for detected events"></canvas>
+      <div class="hov" id="hov">Point at the graph to read the height and vario at that moment.</div>
+      <p class="small" style="color:var(--muted)">Top: height above take-off. Bottom: vario, green climbing and red sinking (<span id="vsrc">from the logger</span>). Pink lines: collapses; yellow: parachutal stalls. Solid = likely, dashed = possible.</p>
+    </section>
+
+    <section class="rel">
+      <h2>What the logger showed</h2>
+      <div class="grid2">
+        <div>
+          <canvas id="pl" aria-label="Plan view of the track with the events marked"></canvas>
+          <p class="small" style="color:var(--muted)">Your track from above, north up: green climbing, red sinking hard. C = collapse, P = parachutal stall. Triangle: take-off.</p>
+        </div>
+        <div><table class="evt" id="evt"></table></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="rel">
+    <h2>How it works</h2>
+    <p>For every second of the flight it looks for four things at once:</p>
+    <ul>
+      <li>the <b>vario dropping</b> suddenly into sink;</li>
+      <li>a <b>jolt</b> on the g-meter: heavy, then light, as the wing unloads and reloads;</li>
+      <li>a <b>turn you weren't making</b>, because a collapsed side drags and swings you towards it;</li>
+      <li>the <b>airspeed falling away</b>, worked out from the track and the wind fitted to your turns.</li>
+    </ul>
+    <p>The more of them line up, the more likely it's a collapse. "Likely" needs the vario or the g-meter to agree, never the GPS alone. A <b>parachutal stall</b> is the airspeed staying well under normal for three seconds or more while sinking steadily and hardly turning, especially just after a collapse. The first 10 seconds after launch and the last 25 before landing are left out, because they always look rough.</p>
+    <p>It's the same detection the <a href="demo-collapse.html">XC Planner's replay</a> uses, built from a real flight at Millington where the pilot reported the collapses.</p>
+  </section>
+
+  <p class="disclaim">An estimate from the trace, not a record. A hard turn into a thermal or a big thermal edge can look like a collapse, and a small collapse that was caught early may not show at all. Use it to look back and learn, and talk it through with a coach; for collapse and stall recovery, train with a qualified instructor on an SIV course. Nothing here is flying instruction.</p>
+  <a class="btn" href="demo-collapse.html">Watch a collapse replayed in 3D →</a>
+  <a class="btn ghost" href="blog.html#d27dec-a">Why Millington has a reputation for collapses →</a>
+</main>
+
+<footer>
+  <p>© 2026 hiddengain</p>
+  <p class="small"><a href="index.html">Back to hiddengain</a></p>
+</footer>
+
+<script type="module">
+import { igcFixes, detectCollapses } from './collapse-detect.js';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let F = null, sel = -1;
+
+// --- reading the file (only the date header and the fixes are used: the pilot's name and other headers are ignored)
+function dateOf(text) { const m = /^HFDTE(?:DATE:)?(\d{2})(\d{2})(\d{2})/m.exec(text); return m ? new Date(Date.UTC(2000 + +m[3], +m[2] - 1, +m[1])) : null; }
+function analyse(text) {
+  const fx = igcFixes(text); if (fx.length < 60) throw new Error('This file has too few fixes to check (under a minute of flight).');
+  const baro = fx.filter(p => p.pa).length > fx.length * 0.8;
+  for (const p of fx) p.h = baro ? p.pa : p.ga;
+  const det = detectCollapses(fx, {});
+  const date = dateOf(text), t0 = fx[0].t, n = fx.length;
+  const take = fx[0].h;
+  // vario per fix: the logger's own, else the climb from the height, smoothed over 5 s
+  const hasVar = fx.some(p => p.var != null);
+  const v = fx.map((p, i) => { if (p.var != null) return p.var; const a = fx[Math.max(0, i - 2)], b = fx[Math.min(n - 1, i + 2)]; return (b.h - a.h) / Math.max(1, b.t - a.t); });
+  // best 20 s climb and worst 10 s sink
+  const avgOver = (w) => { let best = -99, worst = 99, j = 0; for (let i = 0; i < n; i++) { while (fx[i].t - fx[j].t > w) j++; if (fx[i].t - fx[j].t >= w * 0.8) { const r = (fx[i].h - fx[j].h) / (fx[i].t - fx[j].t); best = Math.max(best, r); worst = Math.min(worst, r); } } return [best, worst]; };
+  const [climb] = avgOver(20), [, sink] = avgOver(10);
+  return { fx, det, date, t0, take, v, hasVar, baro, climb, sink, maxAbove: Math.max(...fx.map(p => p.h)) - take, dur: fx[n - 1].t - t0 };
+}
+
+// --- times: UTC from the file, and UK time when the date is known
+const hms = t => { const s = ((Math.round(t) % 86400) + 86400) % 86400; return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+function ukOf(t) { if (!F?.date) return null; const d = new Date(F.date.getTime() + t * 1000); return d.toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour12: false }); }
+const timeTxt = t => { const u = ukOf(t); return u && u !== hms(t) ? `${u} UK <span class="small" style="color:var(--muted)">(${hms(t)} UTC)</span>` : `${hms(t)} UTC`; };
+const mmss = s => `${Math.floor(s / 3600) ? `${Math.floor(s / 3600)} h ` : ''}${Math.floor(s / 60) % 60} min`;
+const kindTxt = e => e.kind === 'parachutal' ? 'parachutal stall' : e.side ? `collapse, ${e.side}` : 'front collapse';
+
+function show() {
+  const d = F.det, ev = d.events;
+  $('out').hidden = false;
+  $('title').textContent = F.date ? `Your flight on ${F.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}` : 'Your flight';
+  const tile = (b, s) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`;
+  $('tiles').innerHTML = [
+    tile(mmss(F.dur), 'logged'),
+    tile(`${Math.round(F.maxAbove)} m`, 'highest above take-off'),
+    tile(`${F.climb > -50 ? F.climb.toFixed(1) : '–'} m/s`, 'best 20 s climb'),
+    tile(`${F.sink < 50 ? F.sink.toFixed(1) : '–'} m/s`, 'hardest 10 s sink'),
+    tile(d.wind ? `${Math.round(d.wind.ms * 2.237)} mph` : '–', d.wind ? `wind from about ${d.wind.fromDeg}° (from your turns)` : 'wind not found'),
+    tile([F.hasVar ? 'vario' : null, d.hasG ? 'g-meter' : null].filter(Boolean).join(' + ') || 'GPS only', 'what your logger recorded')
+  ].join('');
+  const lk = ev.filter(e => e.level === 'likely'), co = lk.filter(e => e.kind !== 'parachutal').length, pa = lk.filter(e => e.kind === 'parachutal').length, po = ev.length - lk.length;
+  $('verdict').className = `verdict ${ev.length ? 'some' : 'none'}`;
+  $('verdict').innerHTML = ev.length
+    ? `<b>${[co ? `${co} likely collapse${co > 1 ? 's' : ''}` : null, pa ? `${pa} likely parachutal stall${pa > 1 ? 's' : ''}` : null, po ? `${po} possible event${po > 1 ? 's' : ''}` : null].filter(Boolean).join(', ')}.</b> Tap a row below to find it on the graph and the map. ${!F.hasVar && !d.hasG ? 'Your file has no vario or g-meter readings, so nothing can be more than "possible".' : ''}`
+    : `<b>Nothing stood out.</b> No sudden drops, jolts and unplanned turns together, and no long spells of very low airspeed. ${!F.hasVar && !d.hasG ? 'Your file has no vario or g-meter readings, so only big events would show.' : ''}`;
+  $('vsrc').textContent = F.hasVar ? "your logger's own vario" : 'worked out from the height';
+  const rows = ev.map((e, i) => `<tr data-i="${i}"><td>${timeTxt(e.t)}</td><td><span class="pill ${e.level === 'likely' ? (e.kind === 'parachutal' ? 'p' : 'l') : 'q'}">${e.level === 'likely' ? 'Likely' : 'Possible'}</span> ${esc(kindTxt(e))}<br><span class="small" style="color:var(--muted)">${Math.round(e.aboveTakeoff)} m above take-off</span></td><td>${esc((e.reasons || []).join('; '))}</td></tr>`).join('');
+  $('evt').innerHTML = ev.length ? `<thead><tr><th>When</th><th>What</th><th>What the trace showed</th></tr></thead><tbody>${rows}</tbody>` : '<tbody><tr><td>No events to list.</td></tr></tbody>';
+  $('evt').querySelectorAll('tr[data-i]').forEach(r => r.onclick = () => { sel = +r.dataset.i; $('evt').querySelectorAll('tr').forEach(x => x.classList.toggle('sel', x === r)); draw(); });
+  sel = -1; draw();
+  $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// --- drawing
+function fit(cv) { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } return [cv.getContext('2d'), W, H, dpr]; }
+const colOf = e => e.kind === 'parachutal' ? '#ffd166' : '#ff7ac8';
+let GM = null;
+function draw() { if (!F) return; graph(); plan(); }
+function graph() {
+  const [g, W, H, dpr] = fit($('gr')), fx = F.fx, n = fx.length, t0 = fx[0].t, t1 = fx[n - 1].t;
+  const L = 50 * dpr, R = W - 10 * dpr, T = 16 * dpr, hH = H * 0.46 - T, vT = H * 0.46 + 14 * dpr, vH = H - 18 * dpr - vT;
+  const tx = t => L + (t - t0) / Math.max(1, t1 - t0) * (R - L);
+  g.clearRect(0, 0, W, H); g.font = `${11 * dpr}px system-ui, sans-serif`;
+  let hMin = Infinity, hMax = -Infinity; for (const p of fx) { hMin = Math.min(hMin, p.h - F.take); hMax = Math.max(hMax, p.h - F.take); } if (hMax - hMin < 20) hMax = hMin + 20;
+  const hy = h => T + (1 - (h - hMin) / (hMax - hMin)) * hH;
+  g.fillStyle = 'rgba(123,108,255,.18)'; g.beginPath(); g.moveTo(tx(t0), T + hH); for (const p of fx) g.lineTo(tx(p.t), hy(p.h - F.take)); g.lineTo(tx(t1), T + hH); g.fill();
+  g.strokeStyle = '#b9b0ff'; g.lineWidth = 2 * dpr; g.beginPath(); fx.forEach((p, i) => i ? g.lineTo(tx(p.t), hy(p.h - F.take)) : g.moveTo(tx(p.t), hy(p.h - F.take))); g.stroke();
+  g.fillStyle = '#9fb0bf'; g.textAlign = 'right'; g.fillText(`${Math.round(hMax)} m`, L - 6 * dpr, T + 9 * dpr); g.fillText(`${Math.round(hMin)} m`, L - 6 * dpr, T + hH); g.textAlign = 'left'; g.fillText('Height above take-off', L, T - 4 * dpr);
+  let vm = 2; for (const x of F.v) vm = Math.max(vm, Math.abs(x)); vm = Math.min(8, Math.ceil(vm));
+  const vy = x => vT + vH / 2 - Math.max(-1, Math.min(1, x / vm)) * vH / 2, z = vy(0);
+  for (const [s, c] of [[1, 'rgba(76,195,132,.8)'], [-1, 'rgba(248,81,73,.8)']]) { g.fillStyle = c; g.beginPath(); g.moveTo(tx(t0), z); fx.forEach((p, i) => g.lineTo(tx(p.t), s * F.v[i] > 0 ? vy(F.v[i]) : z)); g.lineTo(tx(t1), z); g.fill(); }
+  g.strokeStyle = 'rgba(223,232,245,.4)'; g.lineWidth = dpr; g.beginPath(); g.moveTo(L, z); g.lineTo(R, z); g.stroke();
+  g.fillStyle = '#9fb0bf'; g.textAlign = 'right'; g.fillText(`+${vm}`, L - 6 * dpr, vT + 9 * dpr); g.fillText('0', L - 6 * dpr, z + 4 * dpr); g.fillText(`−${vm}`, L - 6 * dpr, vT + vH); g.textAlign = 'left'; g.fillText('Vario m/s', L, vT - 4 * dpr);
+  let last = -1e9;
+  F.det.events.forEach((e, i) => { const x = tx(e.t), lk = e.level === 'likely'; g.strokeStyle = colOf(e); g.globalAlpha = sel < 0 || sel === i ? (lk ? 1 : 0.6) : 0.3; g.lineWidth = (sel === i ? 3 : 1.5) * dpr; g.setLineDash(lk ? [] : [4 * dpr, 3 * dpr]); g.beginPath(); g.moveTo(x, T); g.lineTo(x, vT + vH); g.stroke(); g.setLineDash([]);
+    const lab = e.kind === 'parachutal' ? 'P' : e.side === 'left' ? 'C◀' : e.side === 'right' ? 'C▶' : 'C', w = g.measureText(lab).width + 6 * dpr, lx = Math.max(x, last + w); last = lx; g.fillStyle = colOf(e); g.textAlign = 'center'; g.fillText(lab, lx, H - 3 * dpr); g.globalAlpha = 1; });
+  GM = { tx, t0, t1, L, R, dpr };
+}
+function plan() {
+  const [g, W, H, dpr] = fit($('pl')), fx = F.fx, lat0 = fx[0].lat, kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
+  const xs = fx.map(p => (p.lon - fx[0].lon) * kx), ys = fx.map(p => (p.lat - lat0) * ky);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), pad = 24 * dpr;
+  const s = Math.min((W - 2 * pad) / Math.max(50, x1 - x0), (H - 2 * pad) / Math.max(50, y1 - y0));
+  const cx = W / 2 - ((x0 + x1) / 2) * s, cy = H / 2 + ((y0 + y1) / 2) * s, P = (x, y) => [cx + x * s, cy - y * s];
+  g.clearRect(0, 0, W, H);
+  // track coloured by climb
+  for (let i = 1; i < fx.length; i++) { const v = F.v[i]; g.strokeStyle = v > 0.5 ? '#4cc384' : v < -1.5 ? '#f85149' : '#9fb0bf'; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(...P(xs[i - 1], ys[i - 1])); g.lineTo(...P(xs[i], ys[i])); g.stroke(); }
+  const [tx0, ty0] = P(xs[0], ys[0]); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(tx0, ty0 - 7 * dpr); g.lineTo(tx0 - 6 * dpr, ty0 + 5 * dpr); g.lineTo(tx0 + 6 * dpr, ty0 + 5 * dpr); g.closePath(); g.fill();
+  F.det.events.forEach((e, i) => { const x = (e.lon - fx[0].lon) * kx, y = (e.lat - lat0) * ky, [px, py] = P(x, y), r = (sel === i ? 9 : 6) * dpr; g.globalAlpha = sel < 0 || sel === i ? 1 : 0.4; g.fillStyle = colOf(e); g.strokeStyle = '#0b1420'; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#0b1420'; g.font = `bold ${10 * dpr}px system-ui`; g.textAlign = 'center'; g.fillText(e.kind === 'parachutal' ? 'P' : 'C', px, py + 3.5 * dpr); g.globalAlpha = 1; });
+  // north, scale, wind
+  g.fillStyle = '#9fb0bf'; g.font = `${11 * dpr}px system-ui`; g.textAlign = 'right'; g.fillText('N ↑', W - 10 * dpr, 16 * dpr);
+  const m = [50, 100, 200, 500, 1000, 2000, 5000, 10000].find(v => v * s > 70 * dpr) ?? 10000; g.strokeStyle = '#dfe8f5'; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(12 * dpr, H - 14 * dpr); g.lineTo(12 * dpr + m * s, H - 14 * dpr); g.stroke(); g.textAlign = 'left'; g.fillText(m >= 1000 ? `${m / 1000} km` : `${m} m`, 12 * dpr, H - 20 * dpr);
+  if (F.det.wind) { const a = F.det.wind.fromDeg * Math.PI / 180, ax = W - 40 * dpr, ay = 44 * dpr, L = 16 * dpr; g.strokeStyle = '#7aa8ff'; g.beginPath(); g.moveTo(ax + Math.sin(a) * L, ay - Math.cos(a) * L); g.lineTo(ax - Math.sin(a) * L, ay + Math.cos(a) * L); g.stroke(); g.fillStyle = '#7aa8ff'; g.beginPath(); g.arc(ax - Math.sin(a) * L, ay + Math.cos(a) * L, 3 * dpr, 0, 7); g.fill(); g.textAlign = 'center'; g.fillText('wind', ax, ay + 30 * dpr); }
+}
+$('gr').addEventListener('pointermove', ev => { if (!F || !GM) return; const r = $('gr').getBoundingClientRect(), x = (ev.clientX - r.left) * GM.dpr, t = GM.t0 + (x - GM.L) / (GM.R - GM.L) * (GM.t1 - GM.t0); let i = 0, best = Infinity; F.fx.forEach((p, k) => { const d = Math.abs(p.t - t); if (d < best) { best = d; i = k; } }); const p = F.fx[i]; $('hov').innerHTML = `${timeTxt(p.t)} · ${Math.round(p.h - F.take)} m above take-off · vario <b style="color:${F.v[i] >= 0 ? '#4cc384' : '#f85149'}">${F.v[i] >= 0 ? '+' : ''}${F.v[i].toFixed(1)} m/s</b>`; });
+addEventListener('resize', () => draw());
+
+// --- loading
+function load(text, name) {
+  $('msg').classList.remove('err');
+  try { if (!/^B\d{6}/m.test(text)) throw new Error("That doesn't look like an IGC file (no B records)."); F = analyse(text); show(); $('msg').textContent = `Read ${name} on this device.`; }
+  catch (e) { $('msg').textContent = e.message; $('msg').classList.add('err'); }
+}
+const readFile = f => { if (!f) return; if (f.size > 20e6) { $('msg').textContent = 'That file is too big for an IGC file.'; $('msg').classList.add('err'); return; } f.text().then(t => load(t, f.name)); };
+$('file').onchange = e => readFile(e.target.files[0]);
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => readFile(e.dataTransfer.files[0]));
+$('ex').onclick = () => fetch('example-millington.igc').then(r => r.text()).then(t => load(t, 'the example flight (Millington, a club flight with its headers removed)')).catch(() => { $('msg').textContent = "Couldn't load the example."; });
+</script>
+</body>
+</html>
