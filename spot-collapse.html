@@ -39,7 +39,6 @@
   <nav>
     <a href="index.html#projects">Projects</a>
     <a href="check-flight.html">Check a flight</a>
-    <a href="demo-collapse.html">Demos</a>
     <a href="blog.html">Blog</a>
     <a href="releases.html">Release notes</a>
   </nav>
@@ -48,7 +47,7 @@
 <main class="rn">
   <span class="tag live">Quiz · no login</span>
   <h1>Spot the collapse</h1>
-  <p class="lede">Six rounds on one real flight at Millington: a gusty August day, a vario that logged its own climb rate and a g-meter. Each round shows a minute of the trace. Tap where you think the wing collapsed, or say there wasn't one. Nothing is saved or sent anywhere.</p>
+  <p class="lede">Six rounds on one flight: a vario that logs its own climb rate and a g-meter, like many pilots fly with. Each round shows a minute of the trace. Tap where you think the wing collapsed, or say there wasn't one. Nothing is saved or sent anywhere.</p>
 
   <section class="rel" id="game">
     <div class="qhead"><h2 id="rt">Loading…</h2><div class="dots" id="dots"></div></div>
@@ -73,7 +72,7 @@
     <p>When you're done, try it on your own flights: <a href="check-flight.html">Check your own flight</a> runs the same detection on any IGC file, in your browser.</p>
   </section>
 
-  <p class="disclaim">A learning game built from one real flight, used with the pilot's agreement and with all personal details removed. The "answers" are what the detection found and the pilot reported; real traces are messy, and reasonable people can read a second or two either way. Not flying instruction.</p>
+  <p class="disclaim">The flight in this game is made up: a realistic example built for teaching, not a real pilot, place or day. Its collapses are modelled on what real ones look like in a vario trace, and the "answers" are what the detection finds in it. Real traces are messier, and reasonable people can read a second or two either way. Not flying instruction.</p>
 </main>
 
 <footer>
@@ -87,19 +86,19 @@ const $ = id => document.getElementById(id);
 const T = (h, m, s) => h * 3600 + m * 60 + s;
 // Each round: a minute of the flight (UTC), and what's in it.
 const ROUNDS = [
-  { from: T(12, 53, 19), kind: 'none', title: 'A minute along the ridge', q: 'Was there a collapse in this minute? Tap where, or say there wasn\'t one.',
-    why: 'Nothing here. The vario swings between climb and sink in the bumpy air, but never drops away suddenly; the g-meter stays between about 0.75 and 1.25 g, and the turns are ones the pilot chose. Rough air looks like this. A collapse is several of those signs at once, in the same second.' },
-  { from: T(12, 55, 35), at: T(12, 56, 1), kind: 'tap', title: 'Climbing about 150 m above take-off', q: 'Somewhere in this minute the wing collapsed. Tap where.',
-    why: 'At 12:56:01 UTC: the vario fell 1.7 m/s into sink, the g-meter jolted to about 1.4 g, and the wing swung right at 33°/s with no turn before it. Three signs at once: a likely collapse on the right.' },
-  { from: T(12, 54, 19), kind: 'none', title: 'Turning in lift', q: 'Collapse, or not?',
-    why: 'No collapse. There are turns here, but they build and ease smoothly as the pilot works the lift, and the vario climbs through them. A collapse turn comes out of nowhere and comes with sink.' },
-  { from: T(12, 57, 25), at: T(12, 57, 52), kind: 'tap', title: 'Almost 190 m above take-off, coming out of a thermal', q: 'The big one. Tap where the wing collapsed.',
-    why: 'At 12:57:52 UTC: the vario fell to −2.6 m/s, the g-meter spiked to 1.9 g then dropped under 1 g, and the wing turned left at 48°/s. This is the big asymmetric collapse the pilot remembered, at the edge of a thermal over the plateau behind the edge.' },
-  { from: T(12, 57, 25), at: T(12, 57, 55), kind: 'choice', title: 'Three seconds later', q: 'Straight after that collapse, what does the trace show the wing doing?',
+  { from: T(11, 42, 28), kind: 'none', title: 'A minute along the ridge', q: 'Was there a collapse in this minute? Tap where, or say there wasn\'t one.',
+    why: 'Nothing here. The vario swings gently between climb and sink, the g-meter stays between about 0.9 and 1.2 g, and the turns, including the turn at the end of the beat, are ones the pilot chose. A collapse is several signs at once, in the same second.' },
+  { from: T(11, 45, 57), at: T(11, 46, 23), kind: 'tap', title: 'Climbing about 170 m above take-off', q: 'Somewhere in this minute the wing collapsed. Tap where.',
+    why: 'At 11:46:23: the vario fell from a climb to −1.9 m/s, the g-meter jolted to 1.4 g, the wing swung right at about 42°/s with no turn before it, and the airspeed dropped about 12 km/h. Four signs at once: a likely collapse on the right.' },
+  { from: T(11, 44, 20), kind: 'none', title: 'Turning in a thermal', q: 'Collapse, or not?',
+    why: 'No collapse. The turn rate is high the whole time, but steady: the pilot is circling, and the vario climbs through it, up to about 3 m/s. A collapse turn comes out of nowhere, and comes with sink.' },
+  { from: T(11, 47, 40), at: T(11, 48, 6), kind: 'tap', title: 'Nearly 300 m above take-off, just out of a thermal', q: 'The big one. Tap where the wing collapsed.',
+    why: 'At 11:48:06: the vario fell to −2.6 m/s, the g-meter spiked to 1.9 g then dropped under 1 g, the wing turned left at about 40°/s, and the airspeed fell about 15 km/h. A likely big collapse on the left, just after leaving the lift: thermal edges are where collapses like to happen.' },
+  { from: T(11, 47, 40), at: T(11, 48, 8), kind: 'choice', title: 'Two seconds later', q: 'Straight after that collapse, what does the trace show the wing doing?',
     options: [['para', 'It stopped flying forward: a parachutal stall'], ['surge', 'It surged far in front of the pilot'], ['spin', 'It went into a spin'], ['fine', 'Nothing: it reopened and flew on normally']], answer: 'para',
-    why: 'From 12:57:55 the airspeed (worked out from the track and the wind) stayed at about 27 km/h for 4 seconds, against a normal 37, while sinking and hardly turning. The wing was open but mushing: a likely parachutal stall. The right reaction is hands up and the bar, not more brake.' },
-  { from: T(12, 50, 55), at: T(12, 51, 14), kind: 'tap', tricky: true, title: 'Just after take-off, into the first thermal', q: 'A tricky one. Tap anything that looks like a collapse, or say there wasn\'t one.',
-    why: 'At 12:51:14 there\'s a 1.6 g jolt and a sharp right turn, but the vario doesn\'t drop. The detection calls it only "possible": it may be a small collapse, or simply the jolt of flying into the thermal. Both answers count here. Reading traces is about weighing signs, not just spotting bumps.' }
+    why: 'From 11:48:08 the airspeed stayed at about 27 km/h for 4 seconds, against a normal 37, while sinking about 1.6 m/s and hardly turning. The wing was open but mushing: a likely parachutal stall. Look at the green airspeed line sitting under the dashed normal. The right reaction is hands up and the bar, not more brake.' },
+  { from: T(11, 43, 35), at: T(11, 43, 58), kind: 'tap', tricky: true, title: 'Flying into the first thermal', q: 'A tricky one. Tap anything that looks like a collapse, or say there wasn\'t one.',
+    why: 'At 11:43:58 there\'s a 1.6 g jolt and a sharp right turn, but the vario goes <i>up</i>, not down. The detection calls it only "possible": it could be a small collapse, or just the jolt and the turn of flying into the thermal. Both answers count here. Reading traces is about weighing signs, not just spotting bumps.' }
 ];
 let fx, ev, WIND = null, GS = [], AS = [], ASN = 37, k = 0, score = 0, results = [], done = false, pick = null;
 const hms = t => `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
@@ -161,7 +160,7 @@ function end() {
   $('rt').textContent = `You scored ${score} out of ${ROUNDS.length}`;
   $('rq').innerHTML = '';
   $('rv').className = 'reveal ok'; $('rv').hidden = false;
-  $('rv').innerHTML = `<p class="final">${score >= 5 ? 'You read a trace like a pro.' : score >= 3 ? 'Good eye. The tricky ones catch everyone.' : 'Traces take practice, and now you know what to look for.'}</p><p>The lesson in this flight: the collapses came at the edges of thermals, and the stall came straight after the big one. On a gusty thermic day, that's the moment to be hands up with the wing flying.</p><div class="acts"><a class="btn" href="check-flight.html">Check your own flight →</a><button class="btn ghost" id="again">Play again</button></div>`;
+  $('rv').innerHTML = `<p class="final">${score >= 5 ? 'You read a trace like a pro.' : score >= 3 ? 'Good eye. The tricky ones catch everyone.' : 'Traces take practice, and now you know what to look for.'}</p><p>The lesson in this flight: the collapses came at the edges of thermals, and the stall came straight after the big one. On a gusty thermic day, that's the moment to be hands up with the wing flying.</p><p class="small" style="color:var(--muted)">(The flight is a made-up example built for teaching.)</p><div class="acts"><a class="btn" href="check-flight.html">Check your own flight →</a><button class="btn ghost" id="again">Play again</button></div>`;
   $('again').onclick = () => { k = 0; score = 0; results = []; finished = false; $('cv').style.display = ''; round(); };
 }
 $('cv').addEventListener('click', e => { if (done || !GM || ROUNDS[k].kind === 'choice') return; const r = $('cv').getBoundingClientRect(), x = (e.clientX - r.left) * GM.dpr, t = GM.a + (x - GM.L) / (GM.Rr - GM.L) * 60; if (t < GM.a || t > GM.a + 60) return; pick = t; answer({ t }); });
@@ -172,7 +171,7 @@ function speeds() { const n = fx.length, kx = 111320 * Math.cos(fx[0].lat * Math
   for (let i = 0; i < n; i++) { const a = fx[Math.max(0, i - 1)], b = fx[Math.min(n - 1, i + 1)], dt = Math.max(1, b.t - a.t), vx = (b.lon - a.lon) * kx / dt, vy = (b.lat - a.lat) * ky / dt;
     GS[i] = Math.hypot(vx, vy) * 3.6; AS[i] = Math.hypot(vx - wx, vy - wy) * 3.6; }
   const fly = AS.filter((v, i) => GS[i] > 8).sort((x, y) => x - y); ASN = fly.length ? fly[Math.floor(fly.length / 2)] : 37; }
-fetch('example-millington.igc').then(r => r.text()).then(text => { fx = igcFixes(text); const d = detectCollapses(fx, {}); ev = d.events; WIND = d.wind; TR = turnRates(); speeds(); round(); })
+fetch('example-flight.igc').then(r => r.text()).then(text => { fx = igcFixes(text); const d = detectCollapses(fx, {}); ev = d.events; WIND = d.wind; TR = turnRates(); speeds(); round(); })
   .catch(() => { $('rt').textContent = "Couldn't load the flight. Try reloading the page."; });
 </script>
 </body>

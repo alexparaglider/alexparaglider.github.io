@@ -1,12 +1,9 @@
 // Collapse and parachutal-stall detection from an IGC file. Copied from the XC Planner (shared/collapse-detect.mjs).
-/** Likely collapses on a real flight, from what the logger recorded: a sudden drop in the vario, a jolt on the g-meter, a sharp
- *  turn the pilot wasn't already making (a wing collapsed on one side turns towards it) and a drop in airspeed. Built from a
- *  club flight at Millington on 28 Aug 2023 (Oudie: VAR and ACZ every second), where the pilot reported asymmetric collapses
- *  at a thermal's edge. Loggers without a vario or g-meter in the file still get the turn, airspeed and baro signs, so at most
- *  "possible". An estimate from the trace, not a record: a hard turn into a thermal can look alike.
- *  Parachutal stalls too: airspeed well under normal for 3 s or more, sinking steadily, hardly turning (on that flight, the
- *  4 s straight after the asymmetric collapse, at about 26-28 km/h against a normal 37).
- *  Plain JavaScript so the wing simulator (a single page) can include it as it is. */
+/** Likely collapses from what a flight logger recorded: a sudden drop in the vario, a jolt on the g-meter, a sharp
+ *  turn the pilot wasn't already making (a wing collapsed on one side turns towards it) and a drop in airspeed. Loggers
+ *  without a vario or g-meter in the file still get the turn, airspeed and baro signs, so at most "possible". Parachutal
+ *  stalls too: airspeed well under normal for 3 s or more, sinking steadily, hardly turning. An estimate from the trace,
+ *  not a record: a hard turn into a thermal can look alike. */
 
 /** The extra fields of each B record, from the I record: name → [first, last] character (1-based, as the IGC spec). */
 export function igcExtensions(text) {

@@ -7,7 +7,7 @@
 <meta name="description" content="Drop in a paragliding IGC file and see likely collapses, parachutal stalls and big sink, worked out in your browser. Your file never leaves your device.">
 <meta property="og:title" content="Check your own flight · hiddengain">
 <meta property="og:description" content="Likely collapses and parachutal stalls from your own IGC file, worked out in your browser. Nothing is uploaded.">
-<meta property="og:image" content="demo-collapse-poster.jpg">
+<meta property="og:image" content="check-flight-card.jpg">
 <meta name="theme-color" content="#0b1420">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -50,7 +50,6 @@
   <nav>
     <a href="index.html#projects">Projects</a>
     <a href="check-flight.html">Check a flight</a>
-    <a href="demo-collapse.html">Demos</a>
     <a href="blog.html">Blog</a>
     <a href="releases.html">Release notes</a>
   </nav>
@@ -66,7 +65,7 @@
     <p><b>Drop an .igc file here</b></p>
     <div class="row">
       <label class="btn" for="file">Choose a file</label>
-      <button class="btn ghost" id="ex" type="button">Try an example flight</button>
+      <button class="btn ghost" id="ex" type="button">Try a made-up example flight</button>
     </div>
     <input type="file" id="file" accept=".igc,.IGC">
     <p class="small" id="msg" style="color:var(--muted)">Works best with a vario that logs its own climb rate and a g-meter (for example an Oudie). Phone and GPS-only files still work, with fewer clues.</p>
@@ -108,12 +107,12 @@
       <li>the <b>airspeed falling away</b>, worked out from the track and the wind fitted to your turns.</li>
     </ul>
     <p>The more of them line up, the more likely it's a collapse. "Likely" needs the vario or the g-meter to agree, never the GPS alone. A <b>parachutal stall</b> is the airspeed staying well under normal for three seconds or more while sinking steadily and hardly turning, especially just after a collapse. The first 10 seconds after launch and the last 25 before landing are left out, because they always look rough.</p>
-    <p>It's the same detection the <a href="demo-collapse.html">XC Planner's replay</a> uses, built from a real flight at Millington where the pilot reported the collapses.</p>
+    <p>It's the same detection the XC Planner's 3D replay uses, and it was built and checked against real flights where the pilots reported their collapses.</p>
   </section>
 
   <p class="disclaim">An estimate from the trace, not a record. A hard turn into a thermal or a big thermal edge can look like a collapse, and a small collapse that was caught early may not show at all. Use it to look back and learn, and talk it through with a coach; for collapse and stall recovery, train with a qualified instructor on an SIV course. Nothing here is flying instruction.</p>
-  <a class="btn" href="demo-collapse.html">Watch a collapse replayed in 3D →</a>
-  <a class="btn ghost" href="blog.html#d27dec-a">Why Millington has a reputation for collapses →</a>
+  <a class="btn" href="spot-collapse.html">Try the Spot the collapse quiz →</a>
+  <a class="btn ghost" href="sim-wing.html">Fly a two-liner in the simulator →</a>
 </main>
 
 <footer>
@@ -234,7 +233,7 @@ const drop = $('drop');
 ['dragenter', 'dragover'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', e => readFile(e.dataTransfer.files[0]));
-$('ex').onclick = () => fetch('example-millington.igc').then(r => r.text()).then(t => load(t, 'the example flight (Millington, a club flight with its headers removed)')).catch(() => { $('msg').textContent = "Couldn't load the example."; });
+$('ex').onclick = () => fetch('example-flight.igc').then(r => r.text()).then(t => load(t, 'the example flight (made up for teaching, not a real pilot or day)')).catch(() => { $('msg').textContent = "Couldn't load the example."; });
 </script>
 </body>
 </html>
