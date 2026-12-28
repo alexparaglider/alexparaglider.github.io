@@ -18,6 +18,13 @@
   .evt td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
   .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px}
   .pill.l{background:#3d1a2e;color:#ff8fcf}.pill.p{background:#2b2a16;color:#ffd166}.pill.q{background:#1d2633;color:#9fb0bf}
+  .vsync{margin-top:12px}
+  .vclock{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0}
+  .vclock #vc{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .vclock small{color:var(--muted)}
+  #vev{margin-left:auto;font-weight:700}
+  #vcv{width:100%;height:380px;display:block;border:1px solid var(--line);border-radius:10px;background:#0b1420}
+  @media (max-width:700px){#vcv{height:320px}}
 </style>
 </head>
 <body>
@@ -42,10 +49,15 @@
 
   <section class="rel">
     <h2>The video</h2>
-    <video controls preload="none" playsinline poster="demo-collapse-poster.jpg">
+    <video id="vid" controls preload="metadata" playsinline poster="demo-collapse-poster.jpg">
       <source src="demo-collapse-replay.mp4" type="video/mp4">
     </video>
     <p class="small">2 min 24 s. A screen recording of the replay, not a simulation of a made-up flight. Times on screen are UK time.</p>
+    <div class="vsync">
+      <div class="vclock"><span id="vc">--:--:--</span> <small>UK time <span id="vcu"></span></small><span id="vev"></span></div>
+      <canvas id="vcv" aria-label="The flight's vario, g-meter, turn rate, airspeed and ground speed, following the video"></canvas>
+      <p class="small" style="color:var(--muted)">Follows the video: 30 seconds either side of the moment on screen (the white line). <b style="color:#7aa8ff">Vario</b> m/s · <b style="color:#ffd166">g-meter</b> (1 g = steady flight) · <b style="color:#c49bff">turn rate</b> °/s, up = right · <b style="color:#58c4a0">airspeed</b> km/h, from the track and the wind (dashed: normal) · <b style="color:#9fb0bf">ground speed</b> km/h. Pink lines: collapses; yellow: the parachutal stall.</p>
+    </div>
   </section>
 
   <section class="rel">
@@ -102,5 +114,54 @@
   <p>© 2026 hiddengain</p>
   <p class="small"><a href="index.html">Back to hiddengain</a></p>
 </footer>
+<script type="module">
+import { igcFixes, detectCollapses } from './collapse-detect.js';
+// Video time (s) → the replay clock (UTC seconds), read from the clock on screen in the recording.
+const KN = [[0.0,46251],[0.5,46252],[1.0,46253],[2.5,46254],[3.0,46255],[4.5,46269],[5.0,46270],[5.5,46271],[6.0,46272],[7.0,46273],[11.5,46274],[17.5,46275],[23.0,46282],[23.5,46283],[24.0,46284],[24.5,46285],[25.0,46286],[25.5,46287],[26.0,46288],[26.5,46289],[27.0,46291],[27.5,46292],[28.0,46307],[28.5,46308],[29.5,46309],[30.0,46310],[30.5,46311],[31.0,46312],[31.5,46314],[32.5,46349],[33.0,46350],[33.5,46351],[34.5,46352],[35.0,46353],[35.5,46354],[36.5,46355],[37.0,46356],[38.0,46385],[39.0,46386],[39.5,46387],[40.5,46388],[41.0,46389],[41.5,46390],[42.5,46391],[43.0,46518],[43.5,46519],[44.0,46520],[45.0,46521],[46.0,46560],[47.0,46561],[50.0,46562],[53.0,46563],[55.5,46564],[56.0,46671],[57.0,46672],[60.0,46673],[63.0,46674],[66.0,46675],[69.0,46676],[72.0,46677],[75.0,46678],[78.0,46679],[80.0,46680],[80.5,46681],[81.5,46682],[82.0,46683],[83.5,46684],[84.0,46685],[85.0,46686],[85.5,46687],[86.5,46688],[87.0,46689],[88.0,46690],[88.5,46691],[89.5,46692],[90.5,46693],[91.5,46694],[93.0,46695],[96.5,46696],[99.5,46697],[102.5,46698],[105.5,46699],[106.0,46700],[107.0,46701],[107.5,46702],[108.5,46703],[109.0,46704],[110.0,46705],[110.5,46706],[111.5,46707],[112.5,46708],[113.0,46709],[114.0,46710],[115.0,46711],[115.5,46712],[116.5,46713],[117.0,46714],[117.5,46715],[118.5,46716],[119.0,46717],[119.5,46718],[120.0,46719],[121.0,46720],[121.5,46721],[122.5,46722],[123.0,46723],[124.0,46724],[125.0,46752],[126.0,46753],[126.5,46754],[127.5,46755],[128.5,46756],[129.0,46757],[130.0,46758],[130.5,46759],[131.5,46760],[132.0,46761],[133.0,46762],[134.0,46763],[138.0,46784],[138.5,46790]];
+const $ = id => document.getElementById(id);
+function flightT(vt) { if (vt <= KN[0][0]) return KN[0][1]; for (let i = 1; i < KN.length; i++) { const [t1, v1] = KN[i], [t0, v0] = KN[i - 1]; if (vt <= t1) { const r = (v1 - v0) / Math.max(0.01, t1 - t0); return r > 40 ? v0 : v0 + (vt - t0) * r; } } return KN[KN.length - 1][1]; }
+let fx, ev, TR = [], GS = [], AS = [], ASN = 37;
+const hms = t => { const s = Math.floor(t); return `${String(Math.floor(s / 3600) % 24).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+function prep(text) {
+  fx = igcFixes(text); const d = detectCollapses(fx, {}); ev = d.events; const W = d.wind, n = fx.length, kx = 111320 * Math.cos(fx[0].lat * Math.PI / 180), ky = 110540;
+  const wa = W ? (W.fromDeg + 180) * Math.PI / 180 : 0, wx = W ? Math.sin(wa) * W.ms : 0, wy = W ? Math.cos(wa) * W.ms : 0;
+  const hd = fx.map((p, i) => { const a = fx[Math.max(0, i - 1)], b = fx[Math.min(n - 1, i + 1)]; return Math.atan2((b.lon - a.lon) * Math.cos(p.lat * Math.PI / 180), b.lat - a.lat) * 180 / Math.PI; });
+  for (let i = 0; i < n; i++) { const a = fx[Math.max(0, i - 1)], b = fx[Math.min(n - 1, i + 1)], dt = Math.max(1, b.t - a.t), vx = (b.lon - a.lon) * kx / dt, vy = (b.lat - a.lat) * ky / dt;
+    GS[i] = Math.hypot(vx, vy) * 3.6; AS[i] = Math.hypot(vx - wx, vy - wy) * 3.6; let dd = i ? hd[i] - hd[i - 1] : 0; dd = ((dd + 540) % 360) - 180; TR[i] = i ? dd / Math.max(1, fx[i].t - fx[i - 1].t) : 0; }
+  const fly = AS.filter((v, i) => GS[i] > 8).sort((x, y) => x - y); ASN = fly.length ? fly[Math.floor(fly.length / 2)] : 37;
+}
+function fit(cv) { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } return [cv.getContext('2d'), W, H, dpr]; }
+function draw(now) {
+  if (!fx) return; const [g, W, H, dpr] = fit($('vcv')), a = now - 30, b = now + 30, L = 56 * dpr, R = W - 10 * dpr, tx = t => L + (t - a) / 60 * (R - L);
+  const idx = []; for (let i = 0; i < fx.length; i++) if (fx[i].t >= a && fx[i].t <= b) idx.push(i);
+  g.clearRect(0, 0, W, H); g.font = `${11 * dpr}px system-ui, sans-serif`;
+  const h5 = (H - 24 * dpr) / 5;
+  const band = (k, label, val, lo, hi, col, mid, dash, note) => { const top = 4 * dpr + k * h5, h = h5 - 6 * dpr, y = v => top + (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * h;
+    g.strokeStyle = dash ? 'rgba(88,196,160,.45)' : 'rgba(223,232,245,.12)'; g.lineWidth = dpr; if (dash) g.setLineDash([5 * dpr, 4 * dpr]); g.beginPath(); g.moveTo(L, y(mid)); g.lineTo(R, y(mid)); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = col; g.lineWidth = 2 * dpr; g.beginPath(); let st = false; for (const i of idx) { const v = val(i); if (v == null) continue; st ? g.lineTo(tx(fx[i].t), y(v)) : g.moveTo(tx(fx[i].t), y(v)); st = true; } g.stroke();
+    g.fillStyle = col; g.textAlign = 'right'; g.fillText(label, L - 6 * dpr, top + 11 * dpr);
+    if (note) { g.globalAlpha = .8; g.fillText(note, R - 4 * dpr, y(mid) - 4 * dpr); g.globalAlpha = 1; }
+    // the value now
+    let j = idx.reduce((best, i) => Math.abs(fx[i].t - now) < Math.abs(fx[best]?.t - now) ? i : best, idx[0]); if (j != null) { const v = val(j); if (v != null) { g.fillStyle = '#fff'; g.beginPath(); g.arc(tx(now), y(v), 4 * dpr, 0, 7); g.fill(); } }
+  };
+  band(0, 'vario', i => fx[i].var, -4, 4, '#7aa8ff', 0);
+  band(1, 'g', i => fx[i].acz, 0.4, 2.0, '#ffd166', 1);
+  band(2, 'turn', i => TR[i], -60, 60, '#c49bff', 0);
+  band(3, 'air', i => AS[i], 15, 50, '#58c4a0', ASN, true, `normal ~${Math.round(ASN)} km/h`);
+  band(4, 'ground', i => GS[i], 0, 60, '#9fb0bf', 30, false, '30 km/h');
+  for (const e of ev) if (e.t >= a && e.t <= b) { g.strokeStyle = e.kind === 'parachutal' ? '#ffd166' : '#ff7ac8'; g.globalAlpha = e.level === 'likely' ? .9 : .5; g.setLineDash(e.level === 'likely' ? [] : [4 * dpr, 3 * dpr]); g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(tx(e.t), 2); g.lineTo(tx(e.t), H - 20 * dpr); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+  g.strokeStyle = '#fff'; g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(tx(now), 2); g.lineTo(tx(now), H - 20 * dpr); g.stroke();
+  g.fillStyle = '#9fb0bf'; g.textAlign = 'center'; for (let s = -30; s <= 30; s += 10) g.fillText(s === 0 ? 'now' : `${s > 0 ? '+' : ''}${s}s`, tx(now + s), H - 6 * dpr);
+  $('vc').textContent = hms(now + 3600); $('vcu').textContent = `(${hms(now)} UTC)`;
+  const near = ev.find(e => now >= e.t - 1 && now <= e.t + (e.kind === 'parachutal' ? 4 : 3));
+  $('vev').innerHTML = near ? `<span style="color:${near.kind === 'parachutal' ? '#ffd166' : '#ff8fcf'}">${near.level === 'likely' ? 'Likely' : 'Possible'} ${near.kind === 'parachutal' ? 'parachutal stall' : near.side ? `collapse, ${near.side}` : 'front collapse'}</span>` : '';
+}
+const vid = $('vid'); let raf = 0;
+const tick = () => { draw(flightT(vid.currentTime)); if (!vid.paused && !vid.ended) raf = requestAnimationFrame(tick); };
+vid.addEventListener('play', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
+['seeked', 'timeupdate', 'pause', 'loadedmetadata'].forEach(k => vid.addEventListener(k, () => draw(flightT(vid.currentTime))));
+addEventListener('resize', () => draw(flightT(vid.currentTime)));
+fetch('example-millington.igc').then(r => r.text()).then(t => { prep(t); draw(flightT(vid.currentTime || 0)); });
+</script>
 </body>
 </html>
