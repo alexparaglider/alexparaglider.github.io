@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: a real flight's collapses, replayed · hiddengain</title>
+<meta name="description" content="A real paragliding flight replayed in 3D, with collapses and a parachutal stall found automatically in the pilot's own flight file. A learning tool for after the flight.">
+<meta property="og:title" content="Demo: a real flight's collapses, replayed · hiddengain">
+<meta property="og:description" content="Collapses and a parachutal stall found automatically in a pilot's own flight file, and replayed in 3D.">
+<meta property="og:image" content="demo-collapse-poster.jpg">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  .evt{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:.95rem}
+  .evt th,.evt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .evt th{color:var(--muted);font-weight:600}
+  .evt td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px}
+  .pill.l{background:#3d1a2e;color:#ff8fcf}.pill.p{background:#2b2a16;color:#ffd166}.pill.q{background:#1d2633;color:#9fb0bf}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 Q32 6 56 30" fill="none" stroke="#f6c945" stroke-width="7" stroke-linecap="round"/><path d="M32 58 V36 M24 44 L32 36 L40 44" fill="none" stroke="#58c4a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    hiddengain
+  </a>
+  <nav>
+    <a href="index.html#projects">Projects</a>
+    <a href="demo-collapse.html">Demos</a>
+    <a href="blog.html">Blog</a>
+    <a href="releases.html">Release notes</a>
+  </nav>
+</header>
+
+<main class="rn">
+  <span class="tag beta">Demo · XC Planner replay</span>
+  <h1>A real flight's collapses, found and replayed</h1>
+  <p class="lede">This is one of my own flights at Millington: a short ridge and thermal flight on a gusty August day in a west-north-west wind, on an EN-C two-liner. I took a big asymmetric collapse quite high up. The planner read my flight file, found the collapses and a parachutal stall on its own, and the 3D replay then flew the wing through them.</p>
+
+  <section class="rel">
+    <h2>The video</h2>
+    <video controls preload="none" playsinline poster="demo-collapse-poster.jpg">
+      <source src="demo-collapse-replay.mp4" type="video/mp4">
+    </video>
+    <p class="small">2 min 24 s. A screen recording of the replay, not a simulation of a made-up flight. Times on screen are UK time.</p>
+  </section>
+
+  <section class="rel">
+    <h2>What you're watching</h2>
+    <ul>
+      <li><b>The wing on my real track</b>, over the real ground (satellite picture on terrain). The small map at the top left shows where I am on the flight.</li>
+      <li><b>The streamers are the air</b> going over the wing, coloured by pressure. When the wing gets close to its limits, the streamers and the angle-of-attack bar at the top show it.</li>
+      <li><b>A panel appears when my logger shows something</b>, for example <i>"Likely asymmetric collapse on the left, from your logger"</i>, with what the trace showed: how far the vario fell, the jolt on the g-meter, the sudden turn and the drop in airspeed.</li>
+      <li><b>The wing then does what the logger says.</b> On a collapse, the leading edge tucks first and the outer part folds down and under on the side I turned towards. A drop of 1 m/s or more on the vario is drawn as a 50% collapse, and smaller drops as 30%. On the parachutal stall, the wing stays open but stops flying forward. Playback slows to real time through each event so you can see it.</li>
+      <li><b>The graph along the bottom</b> is my height and my logger's vario: green when climbing, red when sinking. The pink and yellow lines mark the events. The readout on the left gives height, climb, speed over the ground, an airspeed estimate, bank and wind.</li>
+    </ul>
+    <table class="evt">
+      <thead><tr><th>UK time</th><th>What the logger showed</th><th>Found as</th></tr></thead>
+      <tbody>
+        <tr><td>13:51:14</td><td>Just after launch, entering a thermal: a jolt and a sharp turn right</td><td><span class="pill q">Possible</span> collapse, right</td></tr>
+        <tr><td>13:56:01</td><td>About 150 m above take-off: the vario fell 1.7 m/s, a jolt, a turn right I hadn't been making, and airspeed down about 16 km/h</td><td><span class="pill l">Likely</span> collapse, right</td></tr>
+        <tr><td>13:57:52</td><td>About 190 m above take-off: the vario fell to −2.6 m/s, a 1.9 g jolt then light loading, a 48°/s turn left, and airspeed down about 14 km/h</td><td><span class="pill l">Likely</span> collapse, left</td></tr>
+        <tr><td>13:57:55</td><td>Straight after it: airspeed down to about 27 km/h for 4 s while sinking</td><td><span class="pill p">Likely</span> parachutal stall</td></tr>
+        <tr><td>13:58:15</td><td>The vario fell 2.4 m/s with a smaller jolt and no turn either way</td><td><span class="pill q">Possible</span> front collapse</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="rel">
+    <h2>How it finds them</h2>
+    <p>No extra kit: it uses what a normal flight file already records. My vario logs its own climb rate and a g-meter, and every file has the GPS track. For each second of the flight, it looks for four things at once:</p>
+    <ul>
+      <li>the <b>vario dropping</b> suddenly into sink</li>
+      <li>a <b>jolt</b> on the g-meter: heavy, then light, as the wing unloads and reloads</li>
+      <li>a <b>turn I wasn't making</b>: a collapsed side drags and swings you towards it</li>
+      <li>the <b>airspeed falling away</b>, worked out from the track and the wind</li>
+    </ul>
+    <p>The more of these line up, the more likely it's a real collapse. "Likely" needs the vario or the g-meter to agree, never the GPS alone. A parachutal stall is the airspeed staying very low for a few seconds while sinking, especially just after a collapse. The first seconds after launch and the landing are left out, because they always look rough.</p>
+  </section>
+
+  <section class="rel">
+    <h2>Why it's a learning tool</h2>
+    <ul>
+      <li><b>It joins up what you felt with what happened.</b> In the air a collapse is a second of noise and a lot of instinct. Afterwards most of us remember it wrong: the side, the height, what came first. Seeing it on your own trace, at the right place over the hill, fixes the memory.</li>
+      <li><b>It shows the order of events.</b> Here the left collapse was followed three seconds later by a parachutal stall. That's the moment you'd want to have been hands-up with the wing flying, not on the brakes. You can watch that sequence again as often as you like, safely on the ground.</li>
+      <li><b>It puts the air in the picture.</b> Seeing where I was (just over the plateau behind the edge, coming out of a thermal blown flat by the wind) turns "Millington is rough" into something specific: thermal edges and gusts over the back, not rotor at the front.</li>
+      <li><b>It starts the right conversations.</b> A club coach can sit with a pilot and talk through a real event: what the pilot did, what the wing did, and what to practise. It's a natural lead-in to an SIV course, where those reactions are taught over water.</li>
+      <li><b>It's honest about what it can't know.</b> The file records the effects of a collapse, not its size, so the fold you see is drawn to a simple rule. It marks likely and possible events; it doesn't judge the pilot.</li>
+    </ul>
+  </section>
+
+  <p class="disclaim">Post-flight study only. The detections are estimates from the flight file and can miss events or flag rough air that wasn't a collapse. The folded wing is a drawing, not a measurement. It isn't flying instruction; learn collapse and stall recovery from a qualified instructor, on an SIV course.</p>
+  <a class="btn" href="blog.html">Read how this came about in the blog →</a>
+  <a class="btn ghost" href="flight-review.html">Flight review in the XC Planner →</a>
+</main>
+
+<footer>
+  <p>© 2026 hiddengain</p>
+  <p class="small"><a href="index.html">Back to hiddengain</a></p>
+</footer>
+</body>
+</html>

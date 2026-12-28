@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog: building a planner I actually want to use · hiddengain</title>
+<meta name="description" content="A paraglider pilot's diary of building the XC Planner: what each new feature showed me, and what I was thinking. Newest first.">
+<meta property="og:title" content="Blog: building a planner I actually want to use · hiddengain">
+<meta property="og:description" content="A pilot's build diary, newest first: collapses in my own flight file, 25 winters of weather, the story of the day and more.">
+<meta property="og:image" content="blog-collapse-map-real.jpg">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 Q32 6 56 30' fill='none' stroke='%23f6c945' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 58 V36 M24 44 L32 36 L40 44' fill='none' stroke='%2358c4a0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  .toc{margin:14px 0 26px;padding:14px 18px;border:1px solid var(--line);border-radius:13px;background:rgba(7,14,21,.55)}
+  .toc ol{margin:6px 0 0;padding-left:20px}.toc li{margin:4px 0}
+  .toc a{color:var(--text)}
+  .rel p{line-height:1.65}
+  .rel blockquote{margin:14px 0;padding:8px 14px;border-left:3px solid var(--gold);color:var(--muted);font-style:italic}
+  .story-figure{margin:16px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 Q32 6 56 30" fill="none" stroke="#f6c945" stroke-width="7" stroke-linecap="round"/><path d="M32 58 V36 M24 44 L32 36 L40 44" fill="none" stroke="#58c4a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    hiddengain
+  </a>
+  <nav>
+    <a href="index.html#projects">Projects</a>
+    <a href="demo-collapse.html">Demos</a>
+    <a href="blog.html">Blog</a>
+    <a href="releases.html">Release notes</a>
+  </nav>
+</header>
+
+<main class="rn">
+  <p class="kicker">Blog · newest first</p>
+  <h1>Building a planner I actually want to use</h1>
+  <p class="lede">I've flown paragliders for about 27 years, mostly on the coast for the last twelve, with cross-countries now and then. This is my diary of building the XC Planner: not a list of features, but what each one showed me and what I was thinking at the time. It starts with this week and winds back to the beginning.</p>
+
+  <nav class="toc" aria-label="Posts">
+    <b>Posts</b>
+    <ol>
+      <li><a href="#d28dec">28 Dec · Watching my own collapse</a></li>
+      <li><a href="#d27dec-b">27 Dec · Would I have got further if I'd climbed higher?</a></li>
+      <li><a href="#d27dec-a">27 Dec · What my vario knew about that day at Millington</a></li>
+      <li><a href="#d26dec">26 Dec · Twenty-five winters, and the tide I forgot</a></li>
+      <li><a href="#d25dec">18–25 Dec · For the pilot I was twenty years ago</a></li>
+      <li><a href="#d15dec">15 Dec · Rain, and measuring my lines</a></li>
+      <li><a href="#d14dec">14 Dec · A logbook that talks back</a></li>
+      <li><a href="#d13dec">12–13 Dec · The story of the day</a></li>
+      <li><a href="#d11dec">10–11 Dec · On my phone, on the hill</a></li>
+      <li><a href="#d05dec">1–5 Dec · One map, and the coast</a></li>
+      <li><a href="#d30nov">22–30 Nov · Where it started</a></li>
+    </ol>
+  </nav>
+
+  <article class="rel" id="d28dec">
+    <p class="when">28 December 2026</p>
+    <h2>Watching my own collapse</h2>
+    <p>I recorded the replay of my Millington flight from start to finish, with the collapses playing out as my logger found them. It's on its own <a href="demo-collapse.html">demo page</a>, with an explanation of what's on screen.</p>
+    <p>Watching it back is strange. In the air, a collapse is a bang and then a lot of instinct. I remembered the big asymmetric and the parachutal stall after it. What I'd forgotten was a smaller collapse on the right a couple of minutes earlier, and how quickly the stall followed the left one: three seconds. That's exactly why I think this is useful: not to grade anyone, but to show the order of things, so you know what to practise.</p>
+    <figure class="story-figure">
+      <a href="demo-collapse-poster.jpg" target="_blank" rel="noopener"><img src="demo-collapse-poster.jpg" alt="3D replay of a paraglider on a real track, with a panel describing a likely asymmetric collapse on the left read from the pilot's logger" loading="lazy"></a>
+      <figcaption>The moment of the left collapse in the replay. The panel says what the logger saw; the wing folds on that side.</figcaption>
+    </figure>
+  </article>
+
+  <article class="rel" id="d27dec-b">
+    <p class="when">27 December 2026, late</p>
+    <h2>Would I have got further if I'd climbed higher?</h2>
+    <p>I'd forgotten I'd already built this. In "Plan it for me" you can pick a past day from your flights, and the planner re-plans that day from the archived weather, then tries it several ways: climbing to the top, leaving climbs 200 or 400 m early, starting an hour later, weaker climbs, more wind.</p>
+    <p>I ran it for a September day from Millington, about 30 km out towards Hull. The answer surprised me in how lopsided it was. Leaving each climb 200 m under the top still got there and only saved two minutes, but my lowest point went from about 500 m to under 300 m. Leaving 400 m early landed after 3 km. A later start stopped at 19.5 km. On a day like that, patience in the climbs <i>is</i> the distance; speed hardly comes into it.</p>
+    <figure class="story-figure">
+      <a href="blog-what-if.jpg" target="_blank" rel="noopener"><img src="blog-what-if.jpg" alt="XC planner map with a planned route and the flown track, above a What if table comparing climbing to the top, leaving climbs early, a later start, weaker climbs and stronger wind" loading="lazy"></a>
+      <figcaption>The blue line is the plan, the black line the flight flown that day. The table re-plans the day under each change.</figcaption>
+    </figure>
+    <p>Next on my list: the same table for routes I draw myself, with rows for flying on the bar. I'd like to know where speed matters too.</p>
+  </article>
+
+  <article class="rel" id="d27dec-a">
+    <p class="when">27 December 2026</p>
+    <h2>What my vario knew about that day at Millington</h2>
+    <p>Millington has always felt rougher than it should for a gentle inland hill, and I've had collapses there well above take-off. On 28 August 2023, in a west-north-west wind, I'd climbed out of the gully, over the trees by the road, and was trying to get back to the front when I took a big asymmetric. I've always blamed "thermic gusts", without really knowing what I meant.</p>
+    <p>My vario logs its own climb rate and a g-meter, so I wondered if the file could tell me more. It could. The planner now looks at every second for four things at once: the vario dropping into sink, a jolt on the g-meter, a turn I wasn't making, and airspeed falling away. It found two likely collapses and a parachutal stall, at the right heights and on the right sides.</p>
+    <figure class="story-figure">
+      <a href="blog-collapse-map-real.jpg" target="_blank" rel="noopener"><img src="blog-collapse-map-real.jpg" alt="Collapse map: the real track over Millington with stars where the logger shows likely collapses, wind lines from an airflow model, a side slice along the wind, and a list of detected events" loading="lazy"></a>
+      <figcaption>Stars are what my logger shows. The wind lines are the club's terrain airflow model over the LiDAR ground. The slice on the right is along the wind.</figcaption>
+    </figure>
+    <p>Then the interesting bit. Laid over the terrain airflow, the collapses weren't in rotor at the front at all. They were over the flat plateau behind the edge, where the air was barely moving up or down. My trace showed a climb of about 1.2 m/s, then sink as I came out of it. Those were thermal edges, from a thermal blown almost flat by the wind, with the gust coming in from the side. That's a much more useful thing to know than "Millington is rough".</p>
+    <p>Then I pushed the simulator further, partly because I could:</p>
+    <ul>
+      <li>the replay now <b>collapses the wing</b> on the side my logger shows, and slows to real time through each event;</li>
+      <li>a <b>vario and height graph</b> runs under the replay, with the events marked, so I can drag straight to them;</li>
+      <li>the simulator has a proper <b>full stall</b> (the wing drops behind you, settles flying backwards, then surges in front when you let up) and a <b>parachutal stall</b>, where the wing stays open but stops flying.</li>
+    </ul>
+    <div class="story-gallery">
+      <figure>
+        <a href="blog-replay-collapse.jpg" target="_blank" rel="noopener"><img src="blog-replay-collapse.jpg" alt="Replay of the wing with the left side folded down and under, and a panel describing the logged collapse" loading="lazy"></a>
+        <figcaption>The left collapse in the replay: the leading edge tucks first and the tip folds under, with the lines following.</figcaption>
+      </figure>
+      <figure>
+        <a href="blog-replay-graph.jpg" target="_blank" rel="noopener"><img src="blog-replay-graph.jpg" alt="Replay with the readouts and a height and vario graph along the bottom, with collapse and stall markers" loading="lazy"></a>
+        <figcaption>Height on top, vario underneath, collapse (C) and parachutal (P) markers.</figcaption>
+      </figure>
+      <figure>
+        <a href="blog-full-stall.jpg" target="_blank" rel="noopener"><img src="blog-full-stall.jpg" alt="Side view of the simulator in a full stall, with the wing fallen behind the pilot and the readouts showing backwards airspeed" loading="lazy"></a>
+        <figcaption>Full stall in the simulator: the wing behind me, going backwards through the air.</figcaption>
+      </figure>
+      <figure>
+        <a href="blog-parachutal.jpg" target="_blank" rel="noopener"><img src="blog-parachutal.jpg" alt="Side view of the simulator in a parachutal stall with an arrow showing the air arriving from below" loading="lazy"></a>
+        <figcaption>Parachutal stall: the wing is open, but the air arrives from below and it just drops.</figcaption>
+      </figure>
+    </div>
+    <p>I also flew my two-liner next to an EN-B in the same air in the simulator. On full bar the difference in speed, and in how close each is to its limits, is very plain to see.</p>
+    <figure class="story-figure">
+      <a href="blog-two-wings.jpg" target="_blank" rel="noopener"><img src="blog-two-wings.jpg" alt="Simulator showing an EN-C two-liner and an EN-B wing in the same air on full bar, with airspeed, sink and glide for each" loading="lazy"></a>
+      <figcaption>Two-liner (indigo) and EN-B (orange) on full bar in the same air.</figcaption>
+    </figure>
+    <p>One honest note to myself: the replay told me my airspeed was unusually low. Part of that was real (I was slow just before the left collapse, which matches how I remember it). Part of it was the wind estimate being too light, so I fixed that too.</p>
+  </article>
+
+  <article class="rel" id="d26dec">
+    <p class="when">26 December 2026</p>
+    <h2>Twenty-five winters, and the tide I forgot</h2>
+    <p>Boxing Day, no flying, so I asked a question I've wondered about for years: which winter was actually the best flying winter for my club? I built a weather history page that pulls hourly weather back to 2000 for every site, and counts the <b>flyable hours</b>: wind from the site's directions, in its range, gusts under the limit, and dry. A flyable day is then a day with enough of them. I made that adjustable, because for coastal soaring one good hour counts.</p>
+    <p>It turns out "looks windy and westerly" and "was flyable" are very different things. To see trends I tried several chart styles. The ones that worked for me were a bubble chart of each winter (height for flyable days, colour for how often the wind came from the site's directions) and a "season race" that adds up the days as each winter goes by, so you can see when the good spells came.</p>
+    <figure class="story-figure">
+      <a href="blog-bubble-race.jpg" target="_blank" rel="noopener"><img src="blog-bubble-race.jpg" alt="Bubble chart of flyable days per winter at Bridlington and for the whole club, with a trend line, and a season race chart of flyable days through each winter" loading="lazy"></a>
+      <figcaption>Each winter as a bubble, with the trend, and the season race through the winter.</figcaption>
+    </figure>
+    <p>Then something looked wrong. The page said Bridlington had several flyable days in a typical October, and I couldn't think of a single one. I asked for a way to drill into any number, down to the hour and the exact rule it passed. Looking at those hours, I realised what I'd forgotten: <b>Bridlington only works when the tide is in</b>. There's no beach to land on otherwise.</p>
+    <figure class="story-figure">
+      <a href="blog-why-october.jpg" target="_blank" rel="noopener"><img src="blog-why-october.jpg" alt="Table: why it wasn't flyable, site by site, for a typical October, with columns for right direction, wind in range, gusts OK and dry" loading="lazy"></a>
+      <figcaption>The "why it wasn't flyable" table before the tide test: every rule passed, but the beach was under water.</figcaption>
+    </figure>
+    <p>So now the beach sites have a tide test: an hour only counts within two hours of high water, worked out from the sea-level record. That's a lesson in itself. A model is only as good as the rules you give it, and the rules a local pilot knows without thinking are the ones that get left out.</p>
+    <p>I added an outlook too: this year's wind so far compared with a typical year, and the likely directions and best sites for this month and next. It's not a forecast, but it's a good way to think about where to spend the winter's days.</p>
+  </article>
+
+  <article class="rel" id="d25dec">
+    <p class="when">18–25 December 2026</p>
+    <h2>For the pilot I was twenty years ago</h2>
+    <p>The planner had grown into a lot of tools, and I realised a newer pilot would be lost in it. So the menu now follows your stage, from new pilot to expert, with extras for coastal flying, kit and hike &amp; fly. There are two deliberately simple pages: <b>Staying local</b> and <b>My first XC</b>. Pick your club and a day (or practise on a past day) and see the sites ranked, the downwind cone with any airspace in it, and what club pilots actually did that day.</p>
+    <p>For myself, I added depth to the forecast:</p>
+    <ul>
+      <li><b>Cloud on the hill</b>: a side view along the wind showing where low cloud can sit on the ground;</li>
+      <li>nearby <b>airfield reports and forecasts</b>;</li>
+      <li>a <b>model comparison</b>, because when the weather models disagree, that tells you something too;</li>
+      <li><b>"Your wing in this air"</b>, which turns a forecast hour into what it means for my wing.</li>
+    </ul>
+    <div class="story-gallery">
+      <figure>
+        <a href="planner-multi-model-wind.jpg" target="_blank" rel="noopener"><img src="planner-multi-model-wind.jpg" alt="Several weather models' wind forecasts for a site, side by side" loading="lazy"></a>
+        <figcaption>Several models side by side: where they agree, and where they don't.</figcaption>
+      </figure>
+      <figure>
+        <a href="planner-site-forecast-example.jpg" target="_blank" rel="noopener"><img src="planner-site-forecast-example.jpg" alt="A site's hour-by-hour forecast in the planner" loading="lazy"></a>
+        <figcaption>A site's forecast, hour by hour.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="rel" id="d15dec">
+    <p class="when">15 December 2026</p>
+    <h2>Rain, and measuring my lines</h2>
+    <p>On the coast, showers matter more than anything, so I added rain radar to the forecast and the story of the day, and a short "what to watch for" list: showers, a front arriving, damp air, a sudden drop in temperature, wind picking up.</p>
+    <p>On the kit side I built a line trim check. You measure your lines with a laser, compare them with the manufacturer's lengths, and see the trim profile and any left–right difference. A wing that has gone out of trim flies differently, and I'd rather see that on a chart than find out in rough air.</p>
+    <figure class="story-figure">
+      <a href="trim-profile.jpg" target="_blank" rel="noopener"><img src="trim-profile.jpg" alt="Line trim check showing a wing's trim profile from measured line lengths" loading="lazy"></a>
+      <figcaption>The trim profile from measured lines.</figcaption>
+    </figure>
+  </article>
+
+  <article class="rel" id="d14dec">
+    <p class="when">14 December 2026</p>
+    <h2>A logbook that talks back</h2>
+    <p>I've kept logbooks for decades, and they never told me anything. So the Flight log is private, and built to answer questions: flight cards with the map, the wind and the wing, personal records, and a training record that tracks my skills over recent flights (how I centre, how often I leave climbs early, how I glide). It also has challenges and badges on the way to the next rating, and wing check and reserve repack reminders.</p>
+    <p>The same day I added a wind-shear warning, after a day at Primrose Valley in July when a sea breeze sat under a stronger wind off the land and the surface forecasts missed it completely.</p>
+    <div class="story-gallery">
+      <figure>
+        <a href="log-cards.jpg" target="_blank" rel="noopener"><img src="log-cards.jpg" alt="Flight log cards with map thumbnails, wind and flight details" loading="lazy"></a>
+        <figcaption>Logbook cards.</figcaption>
+      </figure>
+      <figure>
+        <a href="log-training.jpg" target="_blank" rel="noopener"><img src="log-training.jpg" alt="Training record showing skills over recent flights" loading="lazy"></a>
+        <figcaption>The training record over my recent flights.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="rel" id="d13dec">
+    <p class="when">12–13 December 2026</p>
+    <h2>The story of the day</h2>
+    <p>Most forecasts tell you <i>what</i>. I wanted <i>why</i>: why is 11:00 no good and 14:00 fine? The Story tab draws the day as a timeline of sun, the air layer, wind and moisture, so you can see the reason each hour is or isn't flyable. It changed how I read a forecast.</p>
+    <p>I also added "Will it mix?", which spots the stable mornings when the wind at take-off is lighter than the models say, and worked out the wind at each site's own take-off height rather than one height for every hill.</p>
+    <figure class="story-figure">
+      <a href="weather-story.jpg" target="_blank" rel="noopener"><img src="weather-story.jpg" alt="The story of the day: a timeline of sun, air layer, wind and moisture explaining each hour" loading="lazy"></a>
+      <figcaption>The story of the day.</figcaption>
+    </figure>
+  </article>
+
+  <article class="rel" id="d11dec">
+    <p class="when">10–11 December 2026</p>
+    <h2>On my phone, on the hill</h2>
+    <p>I was using it on a laptop, but the decision is made on the hill, on a phone, often in the car park. So Where to fly was rebuilt in three steps (club, site list, site), and it installs like an app on the home screen. I added the small things I actually use: cafés and pubs near the site, and a retrieve helper.</p>
+  </article>
+
+  <article class="rel" id="d05dec">
+    <p class="when">1–5 December 2026</p>
+    <h2>One map, and the coast</h2>
+    <p>I was tired of juggling apps, so the weather map puts every model on one full-screen map, with the wind animated, live stations and RASP at club sites.</p>
+    <p>Then the coast, my home turf: a coast run planner for ridge runs along the cliffs, including where to cross a bay and where the rotor sits behind the cliffs. And "Days like this", which finds past days with a similar forecast so you can see how they turned out. That's the closest thing to experience a planner can offer.</p>
+    <figure class="story-figure">
+      <a href="weather-map.jpg" target="_blank" rel="noopener"><img src="weather-map.jpg" alt="Full-screen weather map with wind and club sites" loading="lazy"></a>
+      <figcaption>The weather map.</figcaption>
+    </figure>
+  </article>
+
+  <article class="rel" id="d30nov">
+    <p class="when">22–30 November 2026</p>
+    <h2>Where it started</h2>
+    <p>The planner began as part of my phone cockpit app, then outgrew it and became its own web app. The first big pieces came from one idea: our club's own flights are the best weather data we have. <b>Flight Study</b> replays and compares flights in 3D over real terrain. The <b>lift map</b> is built from a database of every climb. The <b>XC sat-nav</b> uses those lift spots to plan the fastest, highest or shortest route to a goal.</p>
+    <p>Seeing other pilots' climbs over the same ground, I started to notice the triggers: the same fields and tree lines working again and again. That's what got me hooked on building the rest.</p>
+    <div class="story-gallery">
+      <figure>
+        <a href="planner-3d-flight-replay.jpg" target="_blank" rel="noopener"><img src="planner-3d-flight-replay.jpg" alt="3D flight replay over satellite terrain with climbs traced through the landscape" loading="lazy"></a>
+        <figcaption>Flight Study: replays over real terrain.</figcaption>
+      </figure>
+      <figure>
+        <a href="planning-route.jpg" target="_blank" rel="noopener"><img src="planning-route.jpg" alt="XC route planned through lift spots to a goal" loading="lazy"></a>
+        <figcaption>The XC sat-nav planning through lift spots.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <p class="disclaim">These are my own notes and opinions. The planner is a planning and learning aid, not a go/no-go, and nothing in it replaces looking at the sky, the site guide, your club and your own judgement. Logins are for club members by invitation during the beta.</p>
+  <a class="btn" href="demo-collapse.html">Watch the collapse demo →</a>
+  <a class="btn ghost" href="releases.html">Full release notes →</a>
+</main>
+
+<footer>
+  <p>© 2026 hiddengain</p>
+  <p class="small"><a href="index.html">Back to hiddengain</a></p>
+</footer>
+</body>
+</html>
