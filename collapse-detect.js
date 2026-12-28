@@ -22,7 +22,7 @@ export function igcFixes(text) {
     let t = +l.slice(1, 3) * 3600 + +l.slice(3, 5) * 60 + +l.slice(5, 7) + add; if (t < last - 3600) { add += 86400; t += 86400; } last = t;
     let lat = +l.slice(7, 9) + +l.slice(9, 14) / 60000; if (l[14] === 'S') lat = -lat; let lon = +l.slice(15, 18) + +l.slice(18, 23) / 60000; if (l[23] === 'W') lon = -lon;
     if (!Number.isFinite(lat) || (lat === 0 && lon === 0)) continue;
-    out.push({ t, lat, lon, pa: +l.slice(25, 30), ga: +l.slice(30, 35), var: fld(l, 'VAR'), acz: fld(l, 'ACZ') }); }
+    out.push({ t, lat, lon, pa: +l.slice(25, 30), ga: +l.slice(30, 35), var: fld(l, 'VAR') ?? fld(l, 'VAT'), acz: fld(l, 'ACZ') }); } // VAT: a total-energy vario, which some Oudie files log instead of VAR
   // scale: the vario against the barometer's own climb; the g-meter so that it reads about 1 g on average
   const vs = out.filter(p => p.var != null);
   if (vs.length > 30) { let best = 1, err = Infinity; for (const s of [1, 0.1, 0.01, 0.001]) { let e = 0; for (let i = 1; i < out.length - 1; i++) { const v = out[i].var; if (v == null) continue; const dz = (out[i + 1].pa - out[i - 1].pa) / Math.max(1, out[i + 1].t - out[i - 1].t); if (Number.isFinite(dz)) e += Math.abs(v * s - dz); } if (e < err) { err = e; best = s; } } for (const p of vs) p.var *= best; }

@@ -15,7 +15,7 @@
   .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   .dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:inline-block}
   .dots i.ok{background:#58c4a0}.dots i.no{background:#f85149}.dots i.now{outline:2px solid var(--gold)}
-  canvas{width:100%;height:300px;display:block;border:1px solid var(--line);border-radius:10px;background:#0b1420;cursor:crosshair;touch-action:manipulation}
+  canvas{width:100%;height:440px;display:block;border:1px solid var(--line);border-radius:10px;background:#0b1420;cursor:crosshair;touch-action:manipulation}
   .acts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
   .acts button{cursor:pointer;font:inherit;border:0}
   .choice{display:grid;gap:8px;margin:10px 0}
@@ -53,8 +53,8 @@
   <section class="rel" id="game">
     <div class="qhead"><h2 id="rt">Loading…</h2><div class="dots" id="dots"></div></div>
     <p id="rq"></p>
-    <canvas id="cv" aria-label="One minute of the flight: vario, g-meter and turn rate"></canvas>
-    <p class="key"><b style="color:#7aa8ff">Vario</b> (m/s, the middle line is 0) · <b style="color:#ffd166">g-meter</b> (1 g = steady flight) · <b style="color:#c49bff">turn rate</b> (°/s, up = right, down = left). Time along the bottom in seconds.</p>
+    <canvas id="cv" aria-label="One minute of the flight: vario, g-meter, turn rate, airspeed and ground speed"></canvas>
+    <p class="key"><b style="color:#7aa8ff">Vario</b> (m/s, the middle line is 0) · <b style="color:#ffd166">g-meter</b> (1 g = steady flight) · <b style="color:#c49bff">turn rate</b> (°/s, up = right, down = left) · <b style="color:#58c4a0">airspeed</b> (km/h, worked out from the track and the wind; the dashed line is this flight's normal) · <b style="color:#9fb0bf">ground speed</b> (km/h, from the GPS). Time along the bottom in seconds.</p>
     <div class="acts" id="acts"></div>
     <div class="choice" id="choice"></div>
     <div class="reveal" id="rv" hidden></div>
@@ -67,6 +67,7 @@
       <li><b>The vario drops suddenly</b>: a climb, or level flight, turning into sink within a second or two.</li>
       <li><b>A jolt on the g-meter</b>: a spike as the wing snaps or reloads, then a dip below 1 g as you unload.</li>
       <li><b>A turn you weren't making</b>: a collapsed side drags, and the wing swings towards it.</li>
+      <li><b>The airspeed falls away</b>: a collapsed wing slows, and a parachutal stall is the airspeed staying well under normal for a few seconds while you sink. Ground speed alone can fool you, because it changes with every turn into or out of the wind.</li>
       <li><b>Not every bump is a collapse.</b> Flying into a thermal gives a jolt and a turn too, but the vario goes <i>up</i>, not down. One sign on its own is rarely enough.</li>
     </ul>
     <p>When you're done, try it on your own flights: <a href="check-flight.html">Check your own flight</a> runs the same detection on any IGC file, in your browser.</p>
@@ -100,7 +101,7 @@ const ROUNDS = [
   { from: T(12, 50, 55), at: T(12, 51, 14), kind: 'tap', tricky: true, title: 'Just after take-off, into the first thermal', q: 'A tricky one. Tap anything that looks like a collapse, or say there wasn\'t one.',
     why: 'At 12:51:14 there\'s a 1.6 g jolt and a sharp right turn, but the vario doesn\'t drop. The detection calls it only "possible": it may be a small collapse, or simply the jolt of flying into the thermal. Both answers count here. Reading traces is about weighing signs, not just spotting bumps.' }
 ];
-let fx, ev, k = 0, score = 0, results = [], done = false, pick = null;
+let fx, ev, WIND = null, GS = [], AS = [], ASN = 37, k = 0, score = 0, results = [], done = false, pick = null;
 const hms = t => `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
 
 function turnRates() { const n = fx.length, hd = fx.map((p, i) => { const a = fx[Math.max(0, i - 1)], b = fx[Math.min(n - 1, i + 1)]; return Math.atan2((b.lon - a.lon) * Math.cos(p.lat * Math.PI / 180), b.lat - a.lat) * 180 / Math.PI; });
@@ -109,17 +110,21 @@ let TR;
 function fit(cv) { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } return [cv.getContext('2d'), W, H, dpr]; }
 let GM = null;
 function draw() {
-  const R = ROUNDS[k], [g, W, H, dpr] = fit($('cv')), a = R.from, b = R.from + 60, L = 40 * dpr, Rr = W - 10 * dpr, tx = t => L + (t - a) / 60 * (Rr - L);
+  const R = ROUNDS[k], [g, W, H, dpr] = fit($("cv")), a = R.from, b = R.from + 60, L = 54 * dpr, Rr = W - 10 * dpr, tx = t => L + (t - a) / 60 * (Rr - L);
   const idx = fx.map((p, i) => i).filter(i => fx[i].t >= a && fx[i].t <= b);
   g.clearRect(0, 0, W, H); g.font = `${11 * dpr}px system-ui, sans-serif`;
-  const band = (top, h, label, vals, lo, hi, col, mid) => { const y = v => top + (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * h;
-    g.strokeStyle = 'rgba(223,232,245,.12)'; g.lineWidth = dpr; g.beginPath(); g.moveTo(L, y(mid)); g.lineTo(Rr, y(mid)); g.stroke();
+  const band = (top, h, label, vals, lo, hi, col, mid, dash) => { const y = v => top + (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * h;
+    g.strokeStyle = dash ? 'rgba(88,196,160,.45)' : 'rgba(223,232,245,.12)'; g.lineWidth = dpr; if (dash) g.setLineDash([5 * dpr, 4 * dpr]); g.beginPath(); g.moveTo(L, y(mid)); g.lineTo(Rr, y(mid)); g.stroke(); g.setLineDash([]);
     g.strokeStyle = col; g.lineWidth = 2 * dpr; g.beginPath(); idx.forEach((i, j) => { const v = vals(i); if (v == null) return; j ? g.lineTo(tx(fx[i].t), y(v)) : g.moveTo(tx(fx[i].t), y(v)); }); g.stroke();
     g.fillStyle = col; g.textAlign = 'right'; g.fillText(label, L - 5 * dpr, top + 10 * dpr); };
-  const h3 = (H - 26 * dpr) / 3;
-  band(4 * dpr, h3 - 6 * dpr, 'vario', i => fx[i].var, -4, 4, '#7aa8ff', 0);
-  band(4 * dpr + h3, h3 - 6 * dpr, 'g', i => fx[i].acz, 0.4, 2.0, '#ffd166', 1);
-  band(4 * dpr + 2 * h3, h3 - 6 * dpr, 'turn', i => TR[i], -60, 60, '#c49bff', 0);
+  const h5 = (H - 26 * dpr) / 5;
+  band(4 * dpr, h5 - 6 * dpr, 'vario', i => fx[i].var, -4, 4, '#7aa8ff', 0);
+  band(4 * dpr + h5, h5 - 6 * dpr, 'g', i => fx[i].acz, 0.4, 2.0, '#ffd166', 1);
+  band(4 * dpr + 2 * h5, h5 - 6 * dpr, 'turn', i => TR[i], -60, 60, '#c49bff', 0);
+  band(4 * dpr + 3 * h5, h5 - 6 * dpr, 'air', i => AS[i], 15, 50, '#58c4a0', ASN, true);
+  { const yN = 4 * dpr + 3 * h5 + (1 - (ASN - 15) / 35) * (h5 - 6 * dpr); g.fillStyle = 'rgba(88,196,160,.85)'; g.textAlign = 'right'; g.fillText(`normal ~${Math.round(ASN)} km/h`, Rr - 4 * dpr, yN - 4 * dpr); }
+  band(4 * dpr + 4 * h5, h5 - 6 * dpr, 'ground', i => GS[i], 0, 60, '#9fb0bf', 30);
+  { const y30 = 4 * dpr + 4 * h5 + 0.5 * (h5 - 6 * dpr); g.fillStyle = 'rgba(159,176,191,.7)'; g.textAlign = 'right'; g.fillText('30 km/h', Rr - 4 * dpr, y30 - 4 * dpr); }
   g.fillStyle = '#9fb0bf'; g.textAlign = 'center'; for (let s = 0; s <= 60; s += 10) g.fillText(`${s}s`, tx(a + s), H - 6 * dpr);
   if (pick != null) { g.strokeStyle = '#fff'; g.setLineDash([5 * dpr, 4 * dpr]); g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(tx(pick), 2); g.lineTo(tx(pick), H - 20 * dpr); g.stroke(); g.setLineDash([]); }
   if (done && R.at) { g.strokeStyle = R.kind === 'choice' ? '#ffd166' : '#ff7ac8'; g.lineWidth = 3 * dpr; g.beginPath(); g.moveTo(tx(R.at), 2); g.lineTo(tx(R.at), H - 20 * dpr); g.stroke(); }
@@ -161,7 +166,13 @@ function end() {
 }
 $('cv').addEventListener('click', e => { if (done || !GM || ROUNDS[k].kind === 'choice') return; const r = $('cv').getBoundingClientRect(), x = (e.clientX - r.left) * GM.dpr, t = GM.a + (x - GM.L) / (GM.Rr - GM.L) * 60; if (t < GM.a || t > GM.a + 60) return; pick = t; answer({ t }); });
 addEventListener('resize', () => !finished && draw());
-fetch('example-millington.igc').then(r => r.text()).then(text => { fx = igcFixes(text); ev = detectCollapses(fx, {}).events; TR = turnRates(); round(); })
+// ground speed from the GPS, and airspeed = ground velocity minus the wind fitted to the pilot's turns (both smoothed over 3 s)
+function speeds() { const n = fx.length, kx = 111320 * Math.cos(fx[0].lat * Math.PI / 180), ky = 110540;
+  const wa = WIND ? (WIND.fromDeg + 180) * Math.PI / 180 : 0, wx = WIND ? Math.sin(wa) * WIND.ms : 0, wy = WIND ? Math.cos(wa) * WIND.ms : 0;
+  for (let i = 0; i < n; i++) { const a = fx[Math.max(0, i - 1)], b = fx[Math.min(n - 1, i + 1)], dt = Math.max(1, b.t - a.t), vx = (b.lon - a.lon) * kx / dt, vy = (b.lat - a.lat) * ky / dt;
+    GS[i] = Math.hypot(vx, vy) * 3.6; AS[i] = Math.hypot(vx - wx, vy - wy) * 3.6; }
+  const fly = AS.filter((v, i) => GS[i] > 8).sort((x, y) => x - y); ASN = fly.length ? fly[Math.floor(fly.length / 2)] : 37; }
+fetch('example-millington.igc').then(r => r.text()).then(text => { fx = igcFixes(text); const d = detectCollapses(fx, {}); ev = d.events; WIND = d.wind; TR = turnRates(); speeds(); round(); })
   .catch(() => { $('rt').textContent = "Couldn't load the flight. Try reloading the page."; });
 </script>
 </body>
